@@ -91,15 +91,15 @@
                     <span class="repere"></span>Comprendre la taille d'effet pas à pas
                 </summary>
                 <div class="cours">
-                    <p>La taille d'effet est une mesure statistique essentielle qui quantifie la <strong>magnitude d'un phénomène</strong>. Contrairement au p-value, qui nous dit si un effet existe, la taille d'effet nous dit <strong>quelle est son importance</strong>. Un effet peut être statistiquement significatif, mais pratiquement insignifiant. C'est là que la taille d'effet intervient.</p>
+                    <p>La taille d'effet mesure l'<strong>ampleur d'une différence</strong>. La valeur p dépend à la fois de cette ampleur et de l'effectif. Elle ne mesure pas l'importance d'un résultat. À elle seule, elle ne prouve pas qu'un effet existe. Un résultat peut être statistiquement significatif avec un effet très faible.</p>
                     
                     <h4>Étape 1 : La différence brute entre les moyennes</h4>
-                    <p>Tout commence par la différence la plus simple et intuitive entre nos deux groupes : la différence de leurs moyennes (M₁ et M₂).</p>
+                    <p>Tout commence par la différence la plus simple et intuitive entre nos deux groupes : la différence de leurs moyennes (M₁ et M₂). Cet outil compare 2 groupes indépendants : chaque sujet appartient à un seul groupe. Pour des mesures répétées chez les mêmes sujets, le calcul est différent.</p>
                     <blockquote>Exemple : Si un groupe de plantes avec engrais (Groupe 1) mesure en moyenne 15 cm (M₁) et un groupe sans engrais (Groupe 2) mesure 10 cm (M₂), la différence brute est de 5 cm.</blockquote>
                     <p>Cependant, une différence de 5 cm est-elle grande ou petite ? Cela dépend de la variabilité naturelle des plantes. C'est pourquoi nous devons standardiser cette différence.</p>
 
                     <h4>Étape 2 : Standardiser la différence</h4>
-                    <p>Pour rendre la différence comparable quel que soit ce que l'on mesure (des cm, des points de QI, des millisecondes...), on la divise par un écart-type. Mais lequel utiliser, celui du groupe 1 (s₁) ou du groupe 2 (s₂) ? On utilise une version combinée et pondérée : l'<strong>écart-type groupé (ou "pooled")</strong>.</p>
+                    <p>Pour rendre la différence comparable quel que soit ce que l'on mesure (des cm, des points de QI, des millisecondes...), on la divise par un écart-type. Mais lequel utiliser, celui du groupe 1 (s₁) ou du groupe 2 (s₂) ? On utilise une version combinée et pondérée : l'<strong>écart-type groupé (ou "pooled")</strong>. Ce choix suppose des écarts-types proches dans les 2 groupes. S'ils diffèrent beaucoup, le delta de Glass est préférable : il divise par l'écart-type du groupe témoin.</p>
 
                     <h4>Étape 3 : Calcul de l'écart-type groupé (s<sub>p</sub>)</h4>
                     <p>Cette mesure combine la variance (écart-type au carré) des deux groupes, en donnant plus de poids au groupe ayant le plus grand effectif. La formule est :</p>
@@ -114,19 +114,19 @@
                     </ul>
 
                     <h4>Étape 4 : Le <i>d</i> de Cohen</h4>
-                    <p>Une fois qu'on a notre écart-type standardisé, le calcul du <i>d</i> de Cohen devient très simple. C'est la différence des moyennes divisée par cet écart-type groupé.</p>
+                    <p>Une fois qu'on a notre écart-type groupé, le calcul du <i>d</i> de Cohen devient très simple. C'est la différence des moyennes divisée par cet écart-type groupé.</p>
                      <div class="formule">
                         <math display="block" aria-label="d égale M 1 moins M 2, divisé par s p"><mi>d</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>M</mi><mn>2</mn></msub></mrow><msub><mi>s</mi><mi>p</mi></msub></mfrac></math>
                     </div>
                     <p>Où :</p>
                     <ul>
-                        <li><strong><code>d</code></strong> : La taille d'effet, ou d de Cohen.</li>
+                        <li><strong><code>d</code></strong> : La taille d'effet, ou d de Cohen. Un d négatif signifie que la moyenne du groupe 2 est la plus élevée.</li>
                         <li><strong><code>M₁</code></strong> et <strong><code>M₂</code></strong> : Les moyennes respectives des groupes 1 et 2.</li>
                         <li><strong><code>s_p</code></strong> : L'écart-type groupé, calculé juste avant.</li>
                     </ul>
 
                      <h4>Étape 5 : La correction pour petits échantillons (<i>g</i> de Hedges)</h4>
-                     <p>Le <i>d</i> de Cohen a tendance à légèrement surestimer la taille de l'effet lorsque les échantillons sont petits (typiquement, quand n₁ + n₂ < 50). Le <i>g</i> de Hedges applique une petite correction pour un résultat plus conservateur et précis.</p>
+                     <p>Le <i>d</i> de Cohen tend à surestimer la taille de l'effet, surtout avec de petits échantillons. Le <i>g</i> de Hedges corrige ce biais par une formule approchée. L'écart entre d et g devient très faible quand les effectifs augmentent. Cet outil affiche g quand n₁ + n₂ est inférieur à 50, et d sinon.</p>
                      <div class="formule">
                         <math display="block" aria-label="g égale d, multiplié par : 1 moins la fraction 3 sur 4 fois, ouvrez la parenthèse, n 1 plus n 2 moins 2, fermez la parenthèse, moins 1"><mi>g</mi><mo>=</mo><mi>d</mi><mo>×</mo><mrow><mo class="grande" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mrow><mn>4</mn><mo>(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mo>)</mo><mo>−</mo><mn>1</mn></mrow></mfrac><mo class="grande" stretchy="false">)</mo></mrow></math>
                     </div>
@@ -140,14 +140,16 @@
                     <h4>Étape 6 : Interpréter la valeur</h4>
                     <p>Jacob Cohen a proposé des conventions pour interpréter la magnitude de l'effet, qui sont largement utilisées :</p>
                     <ul>
-                        <li><strong>|d| ≈ 0,2</strong> : Effet <strong>petit</strong>. La différence est réelle mais difficile à percevoir.</li>
-                        <li><strong>|d| ≈ 0,5</strong> : Effet <strong>moyen</strong>. La différence est visible à l'œil nu.</li>
-                        <li><strong>|d| ≈ 0,8</strong> : Effet <strong>large</strong>. La différence est importante et évidente.</li>
+                        <li><strong>|d| ≈ 0,2</strong> : Effet <strong>petit</strong>.</li>
+                        <li><strong>|d| ≈ 0,5</strong> : Effet <strong>moyen</strong>.</li>
+                        <li><strong>|d| ≈ 0,8</strong> : Effet <strong>grand</strong>.</li>
                     </ul>
-                    <p>Ces seuils sont des guides, pas des règles absolues. L'importance d'un effet dépend toujours du contexte de la recherche.</p>
+                    <p>Cet outil classe un effet dans une catégorie à partir de son repère. Sous 0,2, il l'indique comme très petit.</p>
+                    <p>Ces repères sont arbitraires (Lakens, 2013). Ils servent surtout quand aucune étude comparable n'existe. Un petit effet peut avoir de grandes conséquences, par exemple sur un taux de décès. L'importance d'un effet dépend du contexte.</p>
                     
                     <h4>Étape 7 : Visualiser le chevauchement (Overlap)</h4>
-                    <p>Le graphique et le pourcentage de chevauchement vous donnent une idée très concrète de la taille de l'effet. Un faible chevauchement (associé à une grande taille d'effet) signifie que les deux groupes sont très distincts. Un grand chevauchement (associé à une petite taille d'effet) signifie que les individus des deux groupes sont très similaires malgré une différence de moyenne.</p>
+                    <p>Le graphique trace une courbe normale par groupe, avec sa moyenne et son écart-type. Le chevauchement est la surface commune aux 2 courbes. Il suppose des valeurs distribuées selon une loi normale dans chaque groupe.</p>
+                    <p>Avec des écarts-types égaux, il vaut environ 80 % pour |d| = 0,5 et 69 % pour |d| = 0,8. Un grand chevauchement signifie que les valeurs des 2 groupes se mélangent beaucoup. Si les écarts-types diffèrent, le chevauchement reste inférieur à 100 %, même quand d vaut 0.</p>
                 </div>
             </details>
         </section>
@@ -200,15 +202,15 @@
                 const m2_str = document.getElementById('m2').value;
                 const s2_str = document.getElementById('s2').value;
 
-                const m1 = parseFloat(m1_str.replace(',', '.'));
-                const n1 = parseInt(document.getElementById('n1').value, 10);
-                const s1 = parseFloat(s1_str.replace(',', '.'));
-                const m2 = parseFloat(m2_str.replace(',', '.'));
-                const n2 = parseInt(document.getElementById('n2').value, 10);
-                const s2 = parseFloat(s2_str.replace(',', '.'));
+                const m1 = lireNombre(m1_str);
+                const n1 = lireNombre(document.getElementById('n1').value);
+                const s1 = lireNombre(s1_str);
+                const m2 = lireNombre(m2_str);
+                const n2 = lireNombre(document.getElementById('n2').value);
+                const s2 = lireNombre(s2_str);
 
-                if ([m1, n1, s1, m2, n2, s2].some(isNaN) || n1 <= 1 || n2 <= 1 || s1 <= 0 || s2 <= 0) {
-                    errorMessageDiv.textContent = "Veuillez vérifier vos données. Les effectifs (n) doivent être > 1 et les écarts-types (s) doivent être > 0.";
+                if ([m1, n1, s1, m2, n2, s2].some(v => !Number.isFinite(v)) || !Number.isInteger(n1) || !Number.isInteger(n2) || n1 <= 1 || n2 <= 1 || s1 <= 0 || s2 <= 0) {
+                    errorMessageDiv.textContent = "Veuillez vérifier vos données. Les effectifs (n) doivent être des nombres entiers > 1 et les écarts-types (s) doivent être > 0.";
                     errorMessageDiv.hidden = false;
                     resultValueCard.classList.remove('visible');
                     resultGraphCard.classList.remove('visible');
@@ -242,7 +244,7 @@
 
                 updateResultsUI(effectSize, effectSizeType, absEffectSize);
 
-                const overlap = 2 * standardNormalCdf(-absEffectSize / 2);
+                const overlap = chevauchement(m1, s1, m2, s2);
                 overlapValue.textContent = `${(overlap * 100).toFixed(1).replace('.', ',')}%`;
 
                 drawGraph(m1, s1, m2, s2);
@@ -253,26 +255,61 @@
             
             function updateResultsUI(effectSize, effectSizeType, absEffectSize) {
                 resultLabel.textContent = `Taille d'effet (${effectSizeType})`;
-                resultValue.textContent = effectSize.toFixed(3).replace('.', ',');
+                // Valeur affichée, sans « -0,000 » ; les repères s'appliquent à cette valeur
+                const arrondi = Number(absEffectSize.toFixed(3));
+                resultValue.textContent = (arrondi === 0 ? 0 : effectSize).toFixed(3).replace('.', ',');
 
                 let interpretationText = '';
                 let bgColorClass = '';
                 
-                const formattedAbsEffectSize = absEffectSize.toFixed(2).replace('.', ',');
+                const valeur = arrondi.toFixed(3).replace('.', ',');
+                const phrase = `La différence entre les moyennes vaut ${valeur} fois l'écart-type groupé.`;
+                const limite = `L'importance réelle dépend du contexte.`;
 
-                if (absEffectSize < 0.35) {
-                    interpretationText = `<strong>Effet Petit.</strong> La différence entre les moyennes est d'environ ${formattedAbsEffectSize} écarts-types. Cela indique une différence faible, potentiellement difficile à observer dans la pratique.`;
+                // Repères de Cohen : 0,2 petit, 0,5 moyen, 0,8 grand
+                if (arrondi === 0) {
+                    interpretationText = `<strong>Effet nul ou presque.</strong> ${phrase}`;
                     bgColorClass = 'petit';
-                } else if (absEffectSize < 0.65) {
-                    interpretationText = `<strong>Effet Moyen.</strong> La différence entre les moyennes est d'environ ${formattedAbsEffectSize} écarts-types. C'est une différence perceptible et souvent considérée comme substantielle.`;
+                } else if (arrondi < 0.2) {
+                    interpretationText = `<strong>Effet très petit.</strong> ${phrase} C'est sous le repère « petit » de Cohen (0,2). ${limite}`;
+                    bgColorClass = 'petit';
+                } else if (arrondi < 0.5) {
+                    interpretationText = `<strong>Effet petit.</strong> ${phrase} Repère de Cohen : de 0,2 à moins de 0,5. ${limite}`;
+                    bgColorClass = 'petit';
+                } else if (arrondi < 0.8) {
+                    interpretationText = `<strong>Effet moyen.</strong> ${phrase} Repère de Cohen : de 0,5 à moins de 0,8. ${limite}`;
                     bgColorClass = 'moyen';
                 } else {
-                    interpretationText = `<strong>Effet Large.</strong> La différence entre les moyennes est d'environ ${formattedAbsEffectSize} écarts-types. Cela représente une différence très marquée et importante entre les deux groupes.`;
+                    interpretationText = `<strong>Effet grand.</strong> ${phrase} Repère de Cohen : 0,8 ou plus. ${limite}`;
                     bgColorClass = 'large';
                 }
 
                 resultDisplay.className = `resultat-affiche ${bgColorClass}`;
                 interpretationDiv.innerHTML = `<div>${interpretationText}</div>`;
+            }
+
+            // Nombre écrit en entier : « 1 000 » vaut 1000, « 12abc » est refusé
+            function lireNombre(texte) {
+                const t = texte.replace(/\s/g, '').replace('−', '-').replace(',', '.');
+                return /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(t) ? Number(t) : NaN;
+            }
+
+            // Surface commune à 2 lois normales (coefficient de chevauchement),
+            // avec les moyennes et les écarts-types tracés sur le graphique
+            function chevauchement(m1, s1, m2, s2) {
+                const ecart = m2 - m1;
+                if (s1 === s2) return 2 * standardNormalCdf(-Math.abs(ecart) / (2 * s1));
+                // Points où les 2 densités se croisent, comptés depuis m1
+                const a = 1 / (2 * s2 * s2) - 1 / (2 * s1 * s1);
+                const b = -ecart / (s2 * s2);
+                const c = ecart * ecart / (2 * s2 * s2) + Math.log(s2 / s1);
+                const q = -(b + (b < 0 ? -1 : 1) * Math.sqrt(b * b - 4 * a * c)) / 2;
+                const [u1, u2] = [q / a, c / q].sort((i, j) => i - j);
+                const cdf1 = u => standardNormalCdf(u / s1);
+                const cdf2 = u => standardNormalCdf((u - ecart) / s2);
+                // Entre les croisements, la courbe la plus large est dessous ; dehors, la plus étroite
+                const [large, etroite] = s1 > s2 ? [cdf1, cdf2] : [cdf2, cdf1];
+                return large(u2) - large(u1) + etroite(u1) + 1 - etroite(u2);
             }
 
             function standardNormalCdf(x) {
