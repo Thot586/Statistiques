@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculateur de Taille d'Effet (d de Cohen / g de Hedges)</title>
+    <link rel="stylesheet" href="vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="vendor/socle/jetons.css">
+    <link rel="stylesheet" href="vendor/socle/base.css">
+    <link rel="stylesheet" href="vendor/socle/luxe.css">
+    <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body class="luxe">
 
     <div class="page">
         <header class="entete">
@@ -17,45 +22,45 @@
         <main>
             <div class="calculateur">
                 <!-- Saisie -->
-                <div class="carte parametres">
+                <div class="lx-carte carte parametres">
                     <h2>Paramètres des groupes</h2>
 
-                    <p id="error-message" class="erreur" role="alert" hidden></p>
+                    <p id="error-message" class="erreur lx-creux lx-creux--garde" role="alert" hidden></p>
 
                     <form id="effect-size-form">
                         <div class="groupes">
-                        <div class="groupe">
+                        <div class="groupe lx-creux">
                             <h3>Groupe 1</h3>
                             <div class="champ">
                                 <label for="m1">Moyenne (M₁)</label>
-                                <input type="text" inputmode="decimal" id="m1" name="m1" value="100" required>
+                                <input class="lx-champ" type="text" inputmode="decimal" id="m1" name="m1" value="100" required>
                             </div>
                             <div class="champ">
                                 <label for="n1">Effectif (n₁)</label>
-                                <input type="number" inputmode="numeric" id="n1" name="n1" value="30" step="1" required>
+                                <input class="lx-champ" type="number" inputmode="numeric" id="n1" name="n1" value="30" step="1" required>
                             </div>
                             <div class="champ">
                                 <label for="s1">Écart-type (s₁)</label>
-                                <input type="text" inputmode="decimal" id="s1" name="s1" value="15" required>
+                                <input class="lx-champ" type="text" inputmode="decimal" id="s1" name="s1" value="15" required>
                             </div>
                         </div>
-                        <div class="groupe">
+                        <div class="groupe lx-creux">
                             <h3>Groupe 2</h3>
                             <div class="champ">
                                 <label for="m2">Moyenne (M₂)</label>
-                                <input type="text" inputmode="decimal" id="m2" name="m2" value="107,5" required>
+                                <input class="lx-champ" type="text" inputmode="decimal" id="m2" name="m2" value="107,5" required>
                             </div>
                             <div class="champ">
                                 <label for="n2">Effectif (n₂)</label>
-                                <input type="number" inputmode="numeric" id="n2" name="n2" value="30" step="1" required>
+                                <input class="lx-champ" type="number" inputmode="numeric" id="n2" name="n2" value="30" step="1" required>
                             </div>
                             <div class="champ">
                                 <label for="s2">Écart-type (s₂)</label>
-                                <input type="text" inputmode="decimal" id="s2" name="s2" value="15" required>
+                                <input class="lx-champ" type="text" inputmode="decimal" id="s2" name="s2" value="15" required>
                             </div>
                         </div>
                         </div>
-                        <button type="submit" class="calculer">
+                        <button type="submit" class="calculer lx-touche lx-touche--pleine">
                             Calculer la Taille d'Effet
                         </button>
                     </form>
@@ -63,17 +68,17 @@
 
                 <!-- Résultats -->
                 <div id="results-section" class="resultats">
-                    <div id="result-value-card" class="carte resultat-carte">
+                    <div id="result-value-card" class="lx-carte lx-carte--grande carte resultat-carte">
                         <h2>Résultats</h2>
-                        <div id="result-display" class="resultat-affiche">
+                        <div id="result-display" class="resultat-affiche lx-creux">
                             <p id="result-label">Taille d'effet</p>
                             <p id="result-value">0,00</p>
                             <p id="result-type"></p>
                         </div>
-                        <div id="interpretation" class="interpretation"></div>
+                        <div id="interpretation" class="interpretation lx-creux"></div>
                     </div>
 
-                    <div id="result-graph-card" class="carte resultat-carte graphique">
+                    <div id="result-graph-card" class="lx-carte carte resultat-carte graphique">
                         <h3>Visualisation des Distributions</h3>
                         <div id="graph-container"></div>
                         <div class="chevauchement">
@@ -85,7 +90,7 @@
             </div>
         </main>
 
-        <section class="carte explications">
+        <section class="lx-carte carte explications">
             <details>
                 <summary>
                     <span class="repere"></span>Comprendre la taille d'effet pas à pas
@@ -95,7 +100,7 @@
                     
                     <h4>Étape 1 : La différence brute entre les moyennes</h4>
                     <p>Tout commence par la différence la plus simple et intuitive entre nos deux groupes : la différence de leurs moyennes (M₁ et M₂). Cet outil compare 2 groupes indépendants : chaque sujet appartient à un seul groupe. Pour des mesures répétées chez les mêmes sujets, le calcul est différent.</p>
-                    <blockquote>Exemple : Si un groupe de plantes avec engrais (Groupe 1) mesure en moyenne 15 cm (M₁) et un groupe sans engrais (Groupe 2) mesure 10 cm (M₂), la différence brute est de 5 cm.</blockquote>
+                    <blockquote class="lx-creux">Exemple : Si un groupe de plantes avec engrais (Groupe 1) mesure en moyenne 15 cm (M₁) et un groupe sans engrais (Groupe 2) mesure 10 cm (M₂), la différence brute est de 5 cm.</blockquote>
                     <p>Cependant, une différence de 5 cm est-elle grande ou petite ? Cela dépend de la variabilité naturelle des plantes. C'est pourquoi nous devons standardiser cette différence.</p>
 
                     <h4>Étape 2 : Standardiser la différence</h4>
@@ -103,7 +108,7 @@
 
                     <h4>Étape 3 : Calcul de l'écart-type groupé (s<sub>p</sub>)</h4>
                     <p>Cette mesure combine la variance (écart-type au carré) des deux groupes, en donnant plus de poids au groupe ayant le plus grand effectif. La formule est :</p>
-                    <div class="formule">
+                    <div class="formule lx-creux">
                         <math display="block" aria-label="s p égale la racine carrée de : n 1 moins 1, fois s 1 au carré, plus n 2 moins 1, fois s 2 au carré, le tout divisé par n 1 plus n 2 moins 2"><msub><mi>s</mi><mi>p</mi></msub><mo>=</mo><mrow class="racine"><mrow class="sous-racine"><mfrac><mrow><mo>(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo>)</mo><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mo>(</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo>)</mo><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow></mfrac></mrow></mrow></math>
                     </div>
                     <p>Où :</p>
@@ -115,7 +120,7 @@
 
                     <h4>Étape 4 : Le <i>d</i> de Cohen</h4>
                     <p>Une fois qu'on a notre écart-type groupé, le calcul du <i>d</i> de Cohen devient très simple. C'est la différence des moyennes divisée par cet écart-type groupé.</p>
-                     <div class="formule">
+                     <div class="formule lx-creux">
                         <math display="block" aria-label="d égale M 1 moins M 2, divisé par s p"><mi>d</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>M</mi><mn>2</mn></msub></mrow><msub><mi>s</mi><mi>p</mi></msub></mfrac></math>
                     </div>
                     <p>Où :</p>
@@ -127,7 +132,7 @@
 
                      <h4>Étape 5 : La correction pour petits échantillons (<i>g</i> de Hedges)</h4>
                      <p>Le <i>d</i> de Cohen tend à surestimer la taille de l'effet, surtout avec de petits échantillons. Le <i>g</i> de Hedges corrige ce biais par une formule approchée. L'écart entre d et g devient très faible quand les effectifs augmentent. Cet outil affiche g quand n₁ + n₂ est inférieur à 50, et d sinon.</p>
-                     <div class="formule">
+                     <div class="formule lx-creux">
                         <math display="block" aria-label="g égale d, multiplié par : 1 moins la fraction 3 sur 4 fois, ouvrez la parenthèse, n 1 plus n 2 moins 2, fermez la parenthèse, moins 1"><mi>g</mi><mo>=</mo><mi>d</mi><mo>×</mo><mrow><mo class="grande" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mrow><mn>4</mn><mo>(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mo>)</mo><mo>−</mo><mn>1</mn></mrow></mfrac><mo class="grande" stretchy="false">)</mo></mrow></math>
                     </div>
                      <p>Où :</p>
@@ -155,18 +160,15 @@
         </section>
     </div>
 
-    <footer class="pied">
-        <div>
-            <div>
-                <p class="nom">Dr FENOHASINA T. J. Felicien.</p>
-                <p>Dernière mise à jour : 25 juin 2025.</p>
-            </div>
-            <p class="licence">
+    <footer class="lx-bande lx-bande--bas lx-pied">
+        <p><strong>Dr FENOHASINA T. J. Felicien.</strong><span>Dernière mise à jour : 25 juin 2025.</span></p>
+        <ul>
+            <li>
                 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
                     Licence CC BY-NC-SA 4.0
                 </a>
-            </p>
-        </div>
+            </li>
+        </ul>
     </footer>
 
     <script>
@@ -284,8 +286,8 @@
                     bgColorClass = 'large';
                 }
 
-                resultDisplay.className = `resultat-affiche ${bgColorClass}`;
-                interpretationDiv.innerHTML = `<div>${interpretationText}</div>`;
+                resultDisplay.className = `resultat-affiche lx-creux ${bgColorClass}`;
+                interpretationDiv.innerHTML = `<p>${interpretationText}</p>`;
             }
 
             // Nombre écrit en entier : « 1 000 » vaut 1000, « 12abc » est refusé
