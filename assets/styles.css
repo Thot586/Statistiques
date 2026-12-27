@@ -67,7 +67,7 @@ main h1:focus {
   outline: none !important;
 }
 .aller {
-  position: absolute;
+  position: fixed;
   inset-block-start: -20rem;
   z-index: calc(var(--barre-rang) + 2);
 }
@@ -151,8 +151,8 @@ header {
   display: flex;
   align-items: center;
 }
-.court {
-  display: none;
+#menu {
+  min-inline-size: var(--hauteur-touche);
 }
 .recherche {
   flex: 1;
@@ -229,18 +229,11 @@ input::placeholder {
 }
 /* Le champ et les raccourcis se partagent la rangée : sous 72rem, les raccourcis sont dans le menu. */
 @container barre (max-width:72rem) {
-  .outils,
-  .ample {
+  .outils {
     display: none;
-  }
-  .court {
-    display: inline;
   }
 }
 @container barre (max-width:59rem) {
-  .outil-menu {
-    order: 1;
-  }
   #rubriques {
     right: var(--gouttiere);
     width: min(19rem, 94%);
@@ -287,6 +280,18 @@ input::placeholder {
     padding-inline: var(--pas-2);
   }
   .navigation .outil-menu button > span[aria-hidden] {
+    display: none;
+  }
+}
+.plan-bibliographie a,
+.retour-plan {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hauteur-touche);
+}
+@media print {
+  .plan-bibliographie,
+  .retour-plan {
     display: none;
   }
 }

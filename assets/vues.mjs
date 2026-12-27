@@ -333,6 +333,8 @@ export function dictionnaire() {
 }
 export function bibliographie() {
   const utilisees = new Set();
+  const avecPlan = domaines.length > 1;
+  const idGroupe = (d) => 'references-' + d.id;
   const groupes = domaines.map((d) => {
     const cles = [...new Set(fiches.filter((f) => f.domaine === d.id).flatMap((f) => f.refs))]
       .filter((k) => {
@@ -341,14 +343,24 @@ export function bibliographie() {
         return true;
       })
       .sort((a, b) => sources[a].texte.localeCompare(sources[b].texte, 'fr'));
-    return '<section class="groupe"><h2>' + d.nom + '</h2>' + references(cles) + '</section>';
+    return `<section class="groupe"><h2 id="${idGroupe(d)}" tabindex="-1">${d.nom}</h2>${references(cles)}
+      ${avecPlan ? '<a class="retour-plan" href="#plan-references" data-ancre-page>Revenir au plan des références</a>' : ''}</section>`;
   });
+  // Le fichier autonome utilise déjà le fragment pour la vue : ses liens d'ancre sont pris en charge par site.mjs.
+  const plan = avecPlan
+    ? `<nav id="plan-references" class="plan-bibliographie" aria-label="Références par domaine" tabindex="-1">
+        <h2>Références par domaine</h2>
+        <ul>${domaines.map((d) => `<li><a href="#${idGroupe(d)}" data-ancre-page>${d.nom}</a></li>`).join('')}</ul>
+      </nav>`
+    : '';
   return (
     haut(
       'Bibliographie',
-      'Chaque fiche distingue son exemple de calcul des travaux cités. Les références ouvrent la source dans un nouvel onglet.',
+      (avecPlan ? 'Choisissez un domaine pour retrouver ses références. ' : '') +
+        'Chaque source s’ouvre dans un nouvel onglet.',
       'loupe',
     ) +
+    plan +
     '<div class="groupes bibliographie">' +
     groupes.join('') +
     '</div>'

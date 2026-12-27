@@ -50,9 +50,9 @@ barre.innerHTML = `<nav class="navigation" aria-label="Navigation principale">
   ${lien('index.html', '<span>Retour</span>', geste + 'barre-retour')}
   <p class="marque"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="${pictos}#graphique"/></svg><span>${titreSite}</span></p>
   <div class="outil-menu">
-    <button id="menu" aria-expanded="false" aria-controls="rubriques"><span class="ample">Domaines</span><span class="court">Menu</span> <span aria-hidden="true">⌄</span></button>
+    <button type="button" id="menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="rubriques">Menu <span aria-hidden="true">⌄</span></button>
     <div hidden id="rubriques" class="flottant lx-carte" role="dialog" aria-labelledby="titre-menu">
-      ${tete('menu', '<span class="ample">Domaines</span><span class="court">Menu</span>', 'Ce menu mène aux domaines de calcul, au glossaire et à la bibliographie.')}
+      ${tete('menu', 'Menu', 'Choisissez un domaine, le glossaire ou la bibliographie.')}
       <div>${domaines.map((d) => lien(domaineURL(d.id), d.nom)).join('')}${lien('index.html?guide', 'Trouver une méthode')}${raccourcis}</div>
     </div>
   </div>
@@ -61,7 +61,7 @@ barre.innerHTML = `<nav class="navigation" aria-label="Navigation principale">
     <svg aria-hidden="true" viewBox="0 0 32 32"><use href="${pictos}#loupe"/></svg>
     <input id="recherche" type="search" class="lx-champ" placeholder="Rechercher…" autocomplete="off" aria-controls="reponses">
     <div class="flottant lx-carte" hidden id="reponses" role="dialog" aria-labelledby="titre-recherche">
-      ${tete('recherche', 'Recherche', 'La recherche porte sur les fiches, les domaines et les mots du glossaire.')}
+      ${tete('recherche', 'Recherche', 'Saisissez un nom de fiche, un domaine ou un mot du glossaire.')}
       <div id="trouves"></div>
     </div>
     <span class="hors-ecran" id="annonce" role="status"></span>
@@ -112,7 +112,11 @@ function requete() {
   afficherMenu(false);
   const q = notion(saisie.value);
   montrer(reponses, !!q);
-  if (!q) return;
+  const annonce = $('#annonce');
+  if (!q) {
+    annonce.textContent = '';
+    return;
+  }
   const outils = chercher(saisie.value);
   const defs = lexique
     .filter((t) => t.cle.includes(q))
@@ -129,7 +133,7 @@ function requete() {
     lien(domaineURL(d.id), '<strong>' + d.nom + '</strong><small>Domaine</small>'),
   );
   const tous = [...entetes, ...resultats.slice(0, 2), ...notions, ...resultats.slice(2)];
-  $('#annonce').textContent = tous.length + ' résultats';
+  annonce.textContent = tous.length === 1 ? '1 résultat' : tous.length + ' résultats';
   trouves.innerHTML = tous.length
     ? tous.join('')
     : '<p>Aucun résultat. Essayez un mot plus court.</p>' +
@@ -152,9 +156,10 @@ barre.addEventListener('keydown', (e) => {
   }
   if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
   const liste = !reponses.hidden ? reponses : !rubriques.hidden ? rubriques : null;
-  if (!liste) return;
+  if (!liste || (e.target !== saisie && e.target !== menu && !liste.contains(e.target))) return;
   const liens = [...liste.querySelectorAll('a')];
   const i = liens.indexOf(e.target);
+  if (i < 0 && e.target !== saisie && e.target !== menu) return;
   e.preventDefault();
   if (e.key === 'ArrowDown') liens[(i + 1) % liens.length]?.focus();
   else if (i <= 0) (liste === reponses ? saisie : menu).focus();
@@ -281,8 +286,13 @@ function afficher(retour = false, premiere = false) {
   regleLEcran();
   if (!premiere) (cibles()[etat?.focus] || titre).focus({ preventScroll: true });
   if (etat) scrollTo(0, etat.y);
-  else if (location.hash === '#suite') $('#suite')?.scrollIntoView();
-  else scrollTo(0, 0);
+  else {
+    // Dans le fichier autonome le fragment sert aussi d'adresse de fiche.
+    const id = location.hash.slice(1);
+    const ancre = document.getElementById(id);
+    if (ancre && contenu.contains(ancre)) ancre.scrollIntoView();
+    else scrollTo(0, 0);
+  }
 }
 
 let origineMot;
@@ -292,6 +302,7 @@ function ouvrir(t, origine) {
   dialogue.innerHTML = `<div class="fenetre-tete"><h2 id="titre-definition">${esc(t.nom)}</h2><button type="button" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button></div>${definition(t)}`;
   dialogue.querySelector('.fenetre-fermer').onclick = () => dialogue.close();
   typographier(dialogue);
+  origine?.focus({ preventScroll: true });
   dialogue.showModal();
   dialogue.scrollTop = 0;
 }
@@ -303,7 +314,8 @@ dialogue.addEventListener('keydown', (e) => {
 });
 dialogue.addEventListener('close', () => {
   if (history.state?.terme) history.back();
-  if (origineMot?.isConnected) origineMot.focus({ preventScroll: true });
+  if (origineMot?.isConnected && document.activeElement === document.body)
+    origineMot.focus({ preventScroll: true });
 });
 dialogue.addEventListener('click', (e) => {
   const r = dialogue.getBoundingClientRect();
@@ -314,13 +326,13 @@ dialogue.addEventListener('click', (e) => {
     dialogue.close();
 });
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[data-page],a[data-terme],a.suite,a.aller');
+  const a = e.target.closest('a[data-page],a[data-terme],a[data-ancre-page],a.suite,a.aller');
   if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
   e.preventDefault();
-  if (a.hash === '#suite' || a.hash === '#contenu') {
-    const cible = $(a.hash);
-    cible.focus({ preventScroll: true });
-    cible.scrollIntoView();
+  if (a.hasAttribute('data-ancre-page') || a.hash === '#suite' || a.hash === '#contenu') {
+    const cible = document.getElementById(a.hash.slice(1));
+    cible?.focus({ preventScroll: true });
+    cible?.scrollIntoView();
     return;
   }
   if (a.dataset.terme) {
