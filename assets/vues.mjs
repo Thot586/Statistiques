@@ -149,7 +149,9 @@ const haut = (titre, intro = '', img = '') =>
   `<div class="haut">${img ? image(img) : ''}<div><h1>${esc(titre)}</h1>${intro ? '<p>' + esc(intro) + '</p>' : ''}</div></div>`;
 
 export function accueil() {
-  if (domaines.length === 1) return rubrique(domaines[0]);
+  // Quand la barre du haut n'a pas la place du nom du site, l'accueil le donne.
+  const nom = '<p class="nom-site">' + titreSite + '</p>';
+  if (domaines.length === 1) return rubrique(domaines[0], nom);
   return (
     premier(
       'Que voulez-vous faire ?',
@@ -157,8 +159,7 @@ export function accueil() {
         carte('index.html?guide', 'Trouver une méthode', 'Partir d’une question concrète', 'boite-a-outils'),
       'Choisissez un domaine pour essayer un calcul et suivre son explication.',
       'Accès direct aux fiches',
-      // Quand la barre du haut ne montre que l’icône, l’accueil donne le nom du site.
-      '<p class="nom-site">' + titreSite + '</p>',
+      nom,
     ) +
     `<section class="section" id="suite" tabindex="-1"><h2>Accès direct aux fiches</h2>${liste(rapides)}</section>
     <section class="section"><h2>Toutes les fiches par domaine</h2>
@@ -177,7 +178,7 @@ export function accueil() {
     </section>`
   );
 }
-export function rubrique(d) {
+export function rubrique(d, avant = '') {
   const deja = new Set();
   const groupes = d.groupes.map(([titre, s]) => {
     const ids = s.split(' ').filter((id) => parId.has(id));
@@ -195,6 +196,8 @@ export function rubrique(d) {
       d.nom,
       cartes,
       'Ouvrez une fiche pour essayer un calcul. Le répertoire complet se trouve plus bas.',
+      'Toutes les fiches',
+      avant,
     ) + `<div class="groupes" id="suite" tabindex="-1">${groupes.join('')}</div>`
   );
 }
@@ -282,7 +285,7 @@ export function fiche(f) {
   );
   const termesFiche = lexique.filter((t) => t.ids.has(f.id)).slice(0, 7);
   return `<article>
-    <nav class="chemin" aria-label="Fil d’Ariane">${lien('index.html', 'Accueil')} <span>›</span> ${lien(domaineURL(d.id), d.nom)}</nav>
+    <p class="chemin">${d.nom}</p>
     <div class="presentation"><h1>${esc(f.titre)}</h1><p>${annote(f.resume)}</p></div>
     ${atelier(f)}
     <div class="lecture">

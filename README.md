@@ -4,7 +4,7 @@ Un guide pour partir d’une question, essayer une méthode et comprendre ce que
 
 ## Où commencer
 
-L’accueil propose cinq domaines et une entrée **Trouver une méthode**. La barre du haut permet de chercher directement un terme. Une fois la fiche ouverte, modifiez une valeur, observez la figure ou le tableau et ouvrez **Voir plus**. L’exemple guidé garde ses chiffres d’origine pour rester reproductible. Les résultats, eux, suivent les saisies.
+L’accueil propose cinq domaines et une entrée **Trouver une méthode**. La barre du haut garde l’accueil (la maison) et, sur les autres pages, le retour. Elle permet de chercher directement un terme. Une fois la fiche ouverte, modifiez une valeur, observez la figure ou le tableau et ouvrez **Voir plus**. L’exemple guidé garde ses chiffres d’origine pour rester reproductible. Les résultats, eux, suivent les saisies.
 
 | Domaine | Fiches | Questions et exemples |
 | --- | ---: | --- |

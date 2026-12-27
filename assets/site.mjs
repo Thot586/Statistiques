@@ -1,6 +1,8 @@
-import { pictos, parametres } from './chemins.mjs';
+import { pictos, parametres, adresse } from './chemins.mjs';
 import '../vendor/socle/mot.js';
 import '../vendor/socle/barre.js';
+// « Retour » et « i ». Importé avant le reste : son écoute passe avant celle des liens du site.
+import { quandOnFerme } from '../vendor/socle/naviguer.js';
 import { regleLEcran } from '../vendor/socle/ecran.js';
 import {
   domaines,
@@ -37,20 +39,31 @@ const contenu = $('#contenu'),
   barre = $('header');
 const raccourcis =
   lien('index.html?glossaire', 'Glossaire') + lien('index.html?bibliographie', 'Bibliographie');
+const geste = 'lx-touche lx-touche--sombre ';
+// La tête d'un panneau : son titre, « i », puis « Fermer ».
+const tete = (nom, titre, dit) => `<div class="fenetre-tete"><h2 id="titre-${nom}">${titre}</h2>
+      <button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="dit-${nom}"><span>Qu’est-ce que c’est ?</span></button>
+      <button type="button" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button></div>
+    <p class="fenetre-dit" id="dit-${nom}" hidden>${dit}</p>`;
 barre.innerHTML = `<nav class="navigation" aria-label="Navigation principale">
-  ${lien('index.html', '<svg aria-hidden="true" viewBox="0 0 32 32"><use href="' + pictos + '#graphique"/></svg><span>' + titreSite + '</span>', 'marque')}
+  ${lien('index.html', '<span>Accueil</span>', geste + 'barre-accueil')}
+  ${lien('index.html', '<span>Retour</span>', geste + 'barre-retour')}
+  <p class="marque"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="${pictos}#graphique"/></svg><span>${titreSite}</span></p>
   <div class="outil-menu">
     <button id="menu" aria-expanded="false" aria-controls="rubriques"><span class="ample">Domaines</span><span class="court">Menu</span> <span aria-hidden="true">⌄</span></button>
-    <div hidden id="rubriques" class="flottant lx-carte">
-      ${lien('index.html', 'Accueil')}${domaines.map((d) => lien(domaineURL(d.id), d.nom)).join('')}
-      ${lien('index.html?guide', 'Trouver une méthode')}${raccourcis}
+    <div hidden id="rubriques" class="flottant lx-carte" role="dialog" aria-labelledby="titre-menu">
+      ${tete('menu', '<span class="ample">Domaines</span><span class="court">Menu</span>', 'Ce menu mène aux domaines de calcul, au glossaire et à la bibliographie.')}
+      <div>${domaines.map((d) => lien(domaineURL(d.id), d.nom)).join('')}${lien('index.html?guide', 'Trouver une méthode')}${raccourcis}</div>
     </div>
   </div>
   <div class="recherche" role="search">
     <label for="recherche" class="hors-ecran">Rechercher dans tous les domaines</label>
     <svg aria-hidden="true" viewBox="0 0 32 32"><use href="${pictos}#loupe"/></svg>
     <input id="recherche" type="search" class="lx-champ" placeholder="Rechercher…" autocomplete="off" aria-controls="reponses">
-    <div class="flottant lx-carte" hidden id="reponses"></div>
+    <div class="flottant lx-carte" hidden id="reponses" role="dialog" aria-labelledby="titre-recherche">
+      ${tete('recherche', 'Recherche', 'La recherche porte sur les fiches, les domaines et les mots du glossaire.')}
+      <div id="trouves"></div>
+    </div>
     <span class="hors-ecran" id="annonce" role="status"></span>
   </div>
   <div class="outils">${raccourcis}</div>
@@ -63,21 +76,42 @@ $('footer').innerHTML =
 const menu = $('#menu'),
   rubriques = $('#rubriques'),
   saisie = $('#recherche'),
-  reponses = $('#reponses');
+  reponses = $('#reponses'),
+  trouves = $('#trouves'),
+  fleche = $('.barre-retour');
+// Un panneau ouvert se ferme aussi par le geste « retour » du téléphone. Fermé, il oublie son explication.
+const veilles = new Map();
+function montrer(panneau, ouvert) {
+  if (panneau.hidden !== ouvert) return;
+  panneau.hidden = !ouvert;
+  if (ouvert) veilles.set(panneau, quandOnFerme(quitter));
+  else {
+    veilles.get(panneau)?.();
+    panneau.querySelector('.fenetre-info').setAttribute('aria-expanded', 'false');
+    panneau.querySelector('.fenetre-dit').hidden = true;
+  }
+}
 function afficherMenu(etat) {
-  rubriques.hidden = !etat;
+  montrer(rubriques, etat);
   menu.setAttribute('aria-expanded', String(etat));
-  if (etat) reponses.hidden = true;
+  if (etat) montrer(reponses, false);
 }
 function fermer() {
   afficherMenu(false);
-  reponses.hidden = true;
+  montrer(reponses, false);
+}
+// Fermer à la demande : le curseur revient à ce qui a ouvert. Le champ rouvre les réponses au focus : on ferme après.
+function quitter() {
+  if (!reponses.hidden) saisie.focus();
+  else if (!rubriques.hidden) menu.focus();
+  fermer();
 }
 menu.onclick = () => afficherMenu(rubriques.hidden);
+for (const touche of barre.querySelectorAll('.fenetre-fermer')) touche.onclick = quitter;
 function requete() {
   afficherMenu(false);
   const q = notion(saisie.value);
-  reponses.hidden = !q;
+  montrer(reponses, !!q);
   if (!q) return;
   const outils = chercher(saisie.value);
   const defs = lexique
@@ -96,7 +130,7 @@ function requete() {
   );
   const tous = [...entetes, ...resultats.slice(0, 2), ...notions, ...resultats.slice(2)];
   $('#annonce').textContent = tous.length + ' résultats';
-  reponses.innerHTML = tous.length
+  trouves.innerHTML = tous.length
     ? tous.join('')
     : '<p>Aucun résultat. Essayez un mot plus court.</p>' +
       lien('index.html?guide', 'Choisir selon ma situation');
@@ -108,9 +142,7 @@ saisie.onfocus = requete;
 saisie.onclick = requete;
 barre.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!reponses.hidden) saisie.focus();
-    else if (!rubriques.hidden) menu.focus();
-    fermer();
+    quitter();
     return;
   }
   if (e.target === saisie && e.key === 'Enter' && !reponses.hidden) {
@@ -129,7 +161,7 @@ barre.addEventListener('keydown', (e) => {
   else liens[i - 1].focus();
 });
 function dehors(e) {
-  if (!e.target.closest('.recherche')) reponses.hidden = true;
+  if (!e.target.closest('.recherche')) montrer(reponses, false);
   if (!e.target.closest('.outil-menu')) afficherMenu(false);
 }
 document.addEventListener('focusin', dehors);
@@ -171,11 +203,14 @@ function route() {
   const f = parId.get(id),
     d = parDomaine.get(p.get('domaine')),
     t = termes.get(p.get('mot'));
-  if (f) return [fiche(f), f];
-  if (d) return [rubrique(d)];
-  if (p.has('guide')) return [orientation()];
-  if (p.has('glossaire')) return [dictionnaire()];
-  if (p.has('bibliographie')) return [bibliographie()];
+  // Chaque vue donne sa page parente, pour « Retour ». Un guide d'un seul domaine a ce domaine pour accueil.
+  const seul = domaines.length === 1;
+  const vers = 'index.html';
+  if (f) return [fiche(f), f, seul ? vers : domaineURL(f.domaine)];
+  if (d) return [rubrique(d), null, seul ? null : vers];
+  if (p.has('guide')) return [orientation(), null, vers];
+  if (p.has('glossaire')) return [dictionnaire(), null, vers];
+  if (p.has('bibliographie')) return [bibliographie(), null, vers];
   if (t)
     return [
       '<article class="lecture"><h1>' +
@@ -184,10 +219,11 @@ function route() {
         definition(t) +
         lien('index.html?glossaire', 'Tout le glossaire') +
         '</article>',
+      null,
+      'index.html?glossaire',
     ];
-  if (id || p.has('domaine') || p.has('mot'))
-    return ['<h1>Cette fiche est introuvable</h1>' + lien('index.html', 'Revenir aux domaines')];
-  return [accueil()];
+  if (id || p.has('domaine') || p.has('mot')) return ['<h1>Cette fiche est introuvable</h1>', null, vers];
+  return [accueil(), null, null];
 }
 
 // Les saisies restent en mémoire, sans stockage permanent ni paramètre dans le lien.
@@ -216,7 +252,7 @@ function afficher(retour = false, premiere = false) {
   saisie.value = '';
   const etat = retour ? visites.get(courant) : null;
   clePage = location.pathname + parametres(location);
-  const [html, f] = route();
+  const [html, f, parente] = route();
   contenu.innerHTML = html;
   const valeursPage = etat?.saisies ?? valeurs.get(clePage);
   if (valeursPage)
@@ -239,6 +275,9 @@ function afficher(retour = false, premiere = false) {
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
+  fleche.hidden = !parente;
+  if (parente) fleche.href = adresse(parente);
+  else $('.barre-accueil').setAttribute('aria-current', 'page');
   regleLEcran();
   if (!premiere) (cibles()[etat?.focus] || titre).focus({ preventScroll: true });
   if (etat) scrollTo(0, etat.y);
@@ -250,8 +289,8 @@ let origineMot;
 function ouvrir(t, origine) {
   contenu.querySelector('video')?.pause();
   origineMot = origine;
-  dialogue.innerHTML = `<div class="entete"><h2 id="titre-definition">${esc(t.nom)}</h2><button class="lx-touche lx-touche--petite">Fermer</button></div>${definition(t)}`;
-  dialogue.querySelector('button').onclick = () => dialogue.close();
+  dialogue.innerHTML = `<div class="fenetre-tete"><h2 id="titre-definition">${esc(t.nom)}</h2><button type="button" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button></div>${definition(t)}`;
+  dialogue.querySelector('.fenetre-fermer').onclick = () => dialogue.close();
   typographier(dialogue);
   dialogue.showModal();
   dialogue.scrollTop = 0;
