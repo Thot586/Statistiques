@@ -1,0 +1,86 @@
+{
+  "balance-detoure.webp": {
+    "piece": "balance",
+    "alt": "Une balance à deux plateaux, à l'équilibre. L'un porte un cube, l'autre une boule.",
+    "sha256": "472ef42c4c23ffebb444b86cd706dcecb8d40346528d70ffec9aa5d99c57130d",
+    "version": "462ebe7"
+  },
+  "microscope-detoure.webp": {
+    "piece": "microscope",
+    "alt": "Un microscope de laboratoire avec une lame de verre. À côté, des lames et un flacon.",
+    "sha256": "aeb272dca40592cc46e54dcfb2d7cd7b038896a5a08227f5d4768e1c659bfdbe",
+    "version": "462ebe7"
+  },
+  "tableau-de-choix-detoure.webp": {
+    "piece": "tableau-de-choix",
+    "alt": "Un tableau à roulettes avec une grille et des ronds. Un cadre rouge clair entoure une colonne.",
+    "sha256": "0ccd32d207a5b3eb1256b521d12e7ed94fee619291e9fbc7dda585a728e813cf",
+    "version": "462ebe7"
+  },
+  "feuille-a-cocher-detoure.webp": {
+    "piece": "feuille-a-cocher",
+    "alt": "Une feuille à cases sur un porte-bloc debout. Deux cases sont cochées. Un crayon est posé devant.",
+    "sha256": "d8483855311089a832f3bc2417efd57ee6efea9b706fd7b906be07ec31f44f33",
+    "version": "462ebe7"
+  },
+  "jetons-detoure.webp": {
+    "piece": "jetons",
+    "alt": "Un plateau en bois avec quatre creux. Trois jetons sont posés. Un jeton rouge clair arrive.",
+    "sha256": "f24906559f3312bd805ea4411ee9042999379876346cbdb7899de0ad59f43ad2",
+    "version": "462ebe7"
+  },
+  "bocal-detoure.webp": {
+    "piece": "bocal",
+    "alt": "Un bocal en verre plein de billes de couleur, avec un couvercle doré. Devant, un bloc de papier et un crayon.",
+    "sha256": "84bc42a976b240cfbfef198aa2a101d181729d302264a02505beedd75d3affb5",
+    "version": "462ebe7"
+  },
+  "planche-detoure.webp": {
+    "piece": "planche",
+    "alt": "Une table à dessin avec le plan d'une maison et un tube à plans.",
+    "sha256": "00fb64d2558dd7217fc03c072b94d509c7670e5764f83079f9728598f6b304ea",
+    "version": "462ebe7"
+  },
+  "rouages-detoure.webp": {
+    "piece": "rouages",
+    "alt": "Trois roues dentées qui se touchent par leurs dents, sur une plaque droite posée sur un pied.",
+    "sha256": "b2aa08dc2acd7df2ec5869fe4b8d41381d017ff926bdd5616a7abde12635dba4",
+    "version": "462ebe7"
+  },
+  "cible-detoure.webp": {
+    "piece": "cible",
+    "alt": "Une cible de tir à l'arc avec 3 flèches, près d'un carquois.",
+    "sha256": "e16f5467d1eae237ca60bfbfabedef3a660963398b8d08523cefdd187daef3be",
+    "version": "462ebe7"
+  },
+  "cubes-detoure.webp": {
+    "piece": "cubes",
+    "alt": "Une tour de cubes en bois, des anneaux empilés sur un axe, et un cube posé à côté, à placer.",
+    "sha256": "e78bb231db3e0449bfba8d3caf83ae3758860ef9fb20d3b3e8a186ef36aa5e2a",
+    "version": "462ebe7"
+  },
+  "pistes-detoure.webp": {
+    "piece": "pistes",
+    "alt": "Un tableau sur pied porte des fiches reliées par des fils.",
+    "sha256": "99f07d5df9d0d40fe43f58768e95d8ee6ae4ae2639ce058f217512b4fcaf9789",
+    "version": "462ebe7"
+  },
+  "connaissances-detoure.webp": {
+    "piece": "connaissances",
+    "alt": "Un livre ouvert d'où montent des fiches et des boules reliées par des tiges.",
+    "sha256": "9004cf458b7d68131cc6cda6504c1414e2ba5a54996c36d76b4a964921d231da",
+    "version": "462ebe7"
+  },
+  "loupe-detoure.webp": {
+    "piece": "loupe",
+    "alt": "Une loupe posée en biais sur des fiches. Le verre grossit une ligne surlignée.",
+    "sha256": "2377ac9c60fc0be956f43de53d14588844e749e5027c692dd10d4e8cdce60aa5",
+    "version": "462ebe7"
+  },
+  "boite-a-outils-detoure.webp": {
+    "piece": "boite-a-outils",
+    "alt": "Une boîte à outils ouverte : un marteau, une clé, une pince et un tournevis qui dépasse.",
+    "sha256": "80a119f8448835a6257be54a2fcbc68d95f8f3a277d562ceed0c3d86ae74a266",
+    "version": "462ebe7"
+  }
+}

@@ -1,76 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Outils statistiques | Dr FENOHASINA T. J. Felicien</title>
-    <link rel="stylesheet" href="vendor/socle/polices/polices.css">
-    <link rel="stylesheet" href="vendor/socle/jetons.css">
-    <link rel="stylesheet" href="vendor/socle/base.css">
-    <link rel="stylesheet" href="vendor/socle/luxe.css">
-    <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
-    <link rel="stylesheet" href="assets/styles.css">
-    <link rel="stylesheet" href="vendor/socle/ecran.css">
-    <link rel="stylesheet" href="vendor/socle/barre.css">
-    <script type="module" src="vendor/socle/barre.js"></script>
-    <script type="module" src="vendor/socle/ecran.js"></script>
-</head>
-<body class="luxe">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choisissez une méthode, explorez un calcul et comprenez les hypothèses, des statistiques aux réseaux de neurones."
+    />
+    <title>Maths, statistiques et IA</title>
+    <link rel="stylesheet" href="vendor/socle/polices/polices.css" />
+    <link rel="stylesheet" href="vendor/socle/jetons.css" />
+    <link rel="stylesheet" href="vendor/socle/base.css" />
+    <link rel="stylesheet" href="vendor/socle/mot.css" />
+    <link rel="stylesheet" href="vendor/socle/luxe.css" />
+    <link rel="stylesheet" href="vendor/socle/luxe-nuit.css" />
+    <link rel="stylesheet" href="vendor/socle/ecran.css" />
+    <link rel="stylesheet" href="vendor/socle/barre.css" />
+    <link rel="stylesheet" href="assets/figures.css" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script type="module" src="assets/site.mjs"></script>
+  </head>
+  <body class="luxe">
     <a class="aller" href="#contenu">Aller au contenu</a>
-    <header class="lx-bande lx-bande--haut barre-fixe">
-        <nav class="barre" aria-label="Menu principal">
-            <a href="index.html" aria-current="page">Outils statistiques</a>
-            <a href="taille_effet.html">Taille d'effet</a>
-        </nav>
-    </header>
-
-    <main id="contenu">
-        <div class="ec-premier page page-accueil">
-            <div class="ec-choix">
-                <h1>Outils statistiques</h1>
-                <p class="accroche">Des outils pour calculer et comprendre vos résultats.</p>
-
-                <div class="lx-carte lx-carte--grande carte outil">
-                    <span class="ec-image apercu">
-                        <svg viewBox="0 0 320 104" aria-hidden="true" focusable="false">
-                            <path class="aire1" d="M0.0,100.9 8.0,100.3 16.0,99.3 24.0,97.8 32.0,95.8 40.0,93.0 48.0,89.4 56.0,84.7 64.0,78.9 72.0,71.9 80.0,63.9 88.0,55.0 96.0,45.5 104.0,35.9 112.0,26.6 120.0,18.3 128.0,11.5 136.0,6.7 144.0,4.3 152.0,4.4 160.0,7.0 168.0,12.0 176.0,18.9 184.0,27.3 192.0,36.6 200.0,46.3 208.0,55.7 216.0,64.6 224.0,72.5 232.0,79.4 240.0,85.1 248.0,89.7 256.0,93.3 264.0,96.0 272.0,98.0 280.0,99.4 288.0,100.3 296.0,101.0 304.0,101.4 312.0,101.6 320.0,101.8 320,102 0,102Z"/>
-                            <path class="aire2" d="M0.0,102.0 8.0,101.9 16.0,101.8 24.0,101.7 32.0,101.5 40.0,101.2 48.0,100.6 56.0,99.8 64.0,98.7 72.0,97.0 80.0,94.6 88.0,91.5 96.0,87.4 104.0,82.2 112.0,75.8 120.0,68.4 128.0,59.9 136.0,50.7 144.0,41.1 152.0,31.6 160.0,22.7 168.0,15.0 176.0,9.0 184.0,5.3 192.0,4.0 200.0,5.3 208.0,9.0 216.0,15.0 224.0,22.7 232.0,31.6 240.0,41.1 248.0,50.7 256.0,59.9 264.0,68.4 272.0,75.8 280.0,82.2 288.0,87.4 296.0,91.5 304.0,94.6 312.0,97.0 320.0,98.7 320,102 0,102Z"/>
-                            <path class="aire-commune" d="M0.0,102.0 8.0,101.9 16.0,101.8 24.0,101.7 32.0,101.5 40.0,101.2 48.0,100.6 56.0,99.8 64.0,98.7 72.0,97.0 80.0,94.6 88.0,91.5 96.0,87.4 104.0,82.2 112.0,75.8 120.0,68.4 128.0,59.9 136.0,50.7 144.0,41.1 152.0,31.6 160.0,22.7 168.0,15.0 176.0,18.9 184.0,27.3 192.0,36.6 200.0,46.3 208.0,55.7 216.0,64.6 224.0,72.5 232.0,79.4 240.0,85.1 248.0,89.7 256.0,93.3 264.0,96.0 272.0,98.0 280.0,99.4 288.0,100.3 296.0,101.0 304.0,101.4 312.0,101.6 320.0,101.8 320,102 0,102Z"/>
-                            <path class="courbe1" d="M0.0,100.9 8.0,100.3 16.0,99.3 24.0,97.8 32.0,95.8 40.0,93.0 48.0,89.4 56.0,84.7 64.0,78.9 72.0,71.9 80.0,63.9 88.0,55.0 96.0,45.5 104.0,35.9 112.0,26.6 120.0,18.3 128.0,11.5 136.0,6.7 144.0,4.3 152.0,4.4 160.0,7.0 168.0,12.0 176.0,18.9 184.0,27.3 192.0,36.6 200.0,46.3 208.0,55.7 216.0,64.6 224.0,72.5 232.0,79.4 240.0,85.1 248.0,89.7 256.0,93.3 264.0,96.0 272.0,98.0 280.0,99.4 288.0,100.3 296.0,101.0 304.0,101.4 312.0,101.6 320.0,101.8"/>
-                            <path class="courbe2" d="M0.0,102.0 8.0,101.9 16.0,101.8 24.0,101.7 32.0,101.5 40.0,101.2 48.0,100.6 56.0,99.8 64.0,98.7 72.0,97.0 80.0,94.6 88.0,91.5 96.0,87.4 104.0,82.2 112.0,75.8 120.0,68.4 128.0,59.9 136.0,50.7 144.0,41.1 152.0,31.6 160.0,22.7 168.0,15.0 176.0,9.0 184.0,5.3 192.0,4.0 200.0,5.3 208.0,9.0 216.0,15.0 224.0,22.7 232.0,31.6 240.0,41.1 248.0,50.7 256.0,59.9 264.0,68.4 272.0,75.8 280.0,82.2 288.0,87.4 296.0,91.5 304.0,94.6 312.0,97.0 320.0,98.7"/>
-                        </svg>
-                    </span>
-                    <h2 id="titre-taille">Calculateur de taille d'effet</h2>
-                    <p class="ec-facultatif">
-                        Un outil interactif pour calculer, visualiser et interpréter le <strong>d de Cohen</strong> et le <strong>g de Hedges</strong>. Idéal pour évaluer la magnitude d'un effet dans vos recherches.
-                    </p>
-                    <a class="lx-touche lx-touche--pleine" href="taille_effet.html" aria-describedby="titre-taille">Accéder à l'outil</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="page page-accueil">
-        <section id="about" class="lx-carte carte apropos">
-            <h2>À propos</h2>
-            <p>
-                Bienvenue sur mon portail d'outils statistiques. Je suis passionné par la recherche et l'application des statistiques pour une meilleure compréhension des données. Mon objectif est de développer et partager des outils pédagogiques accessibles qui peuvent aider les étudiants, les chercheurs et les professionnels dans leur travail.
-                <br><br>
-                Vous trouverez ici une collection grandissante de ressources et d'applications conçues pour simplifier des concepts statistiques complexes.
-            </p>
-        </section>
-        </div>
+    <header class="lx-bande lx-bande--haut barre-fixe"></header>
+    <main id="contenu" tabindex="-1">
+      <h1>Maths, statistiques et IA</h1>
+      <p>Chargement des fiches de calcul…</p>
+      <noscript
+        >Activez JavaScript pour ouvrir les fiches et effectuer les calculs dans votre navigateur.</noscript
+      >
     </main>
-
-    <footer class="lx-bande lx-bande--bas lx-pied">
-        <p><strong>Dr FENOHASINA T. J. Felicien.</strong><span>Dernière mise à jour : 25 juin 2025.</span></p>
-        <ul>
-            <li>
-                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
-                    Licence CC BY-NC-SA 4.0
-                </a>
-            </li>
-        </ul>
-    </footer>
-
-</body>
+    <footer class="lx-bande lx-bande--bas lx-pied"></footer>
+    <dialog id="definition" class="lx-carte" aria-labelledby="titre-definition"></dialog>
+  </body>
 </html>

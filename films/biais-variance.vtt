@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+La prédiction constante zéro manque la cible de 2.
+Son biais au carré vaut 4.
+
+00:00:03.000 --> 00:00:08.000
+Plus la moyenne compte, plus le biais diminue
+et plus la variance augmente.
+
+00:00:08.000 --> 00:00:10.000
+À 100 %, le biais est nul et la variance vaut 2,25.
+
+00:00:10.000 --> 00:00:16.000
+Dans cet exemple, le risque minimal est de 10,44.
+Le poids optimal est de 64 %.

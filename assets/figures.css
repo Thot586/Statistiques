@@ -1,0 +1,33 @@
+.stat-figure {
+  fill: currentColor;
+  font-family: var(--police-texte);
+  font-size: var(--lx-corps-petit);
+}
+
+.stat-figure .stat-titre {
+  font-weight: var(--lx-graisse);
+}
+
+.stat-figure .stat-fond {
+  fill: var(--lx-creux);
+  stroke: currentColor;
+  stroke-width: var(--trait-filet);
+}
+
+.stat-figure .stat-principale {
+  fill: var(--lx-petrole);
+}
+
+.stat-figure .stat-secondaire {
+  fill: var(--lx-laiton-vif);
+}
+
+@media (forced-colors: active) {
+  .stat-figure .stat-fond {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .stat-figure :is(.stat-principale, .stat-secondaire) {
+    fill: CanvasText;
+  }
+}
