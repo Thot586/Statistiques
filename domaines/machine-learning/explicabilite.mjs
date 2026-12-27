@@ -11,7 +11,7 @@ export function shap({ signeX, signeZ, correlation, regle }) {
   const prediction = modele(x, z);
   const phiX = (vX - base + (prediction - vZ)) / 2;
   const phiZ = (vZ - base + (prediction - vX)) / 2;
-  const xpx = (v) => 253 + 22 * v;
+  const xpx = (v) => 258 + 22 * v;
   const barres = [
     ['Référence', 0, base],
     ['Contribution X', base, base + phiX],
@@ -25,7 +25,7 @@ export function shap({ signeX, signeZ, correlation, regle }) {
         .map(([titre, debut, fin], i) => {
           const y = 33 + i * 36;
           return (
-            txt(110, y + 15, titre, 'end') +
+            txt(124, y + 15, titre, 'end') +
             rect(
               xpx(Math.min(debut, fin)),
               y,
@@ -33,12 +33,12 @@ export function shap({ signeX, signeZ, correlation, regle }) {
               20,
               fin >= debut ? petrole : laiton,
             ) +
-            txt(405, y + 15, fmt(fin - debut), 'end')
+            txt(412, y + 15, fmt(fin - debut), 'end')
           );
         })
         .join('') +
       [-5, -2.5, 0, 2.5, 5].map((v) => txt(xpx(v), 202, fmt(v), 'middle')).join('') +
-      txt(405, 224, 'Score du modèle', 'end'),
+      txt(412, 224, 'Score du modèle', 'end'),
   );
   return {
     resultats: [
@@ -162,7 +162,8 @@ export const fichesExplicabilite = [
     ],
     resume:
       'SHAP répartit l’écart entre une prédiction et un score de référence. Une contribution de Shapley est la moyenne pondérée des changements du score quand on ajoute la variable à différents ensembles de variables déjà connues.',
-    formule: 'Avec deux variables, φₓ = [(v({X}) − v(∅)) + (v({X,Z}) − v({Z}))]/2. Score = v(∅) + φₓ + φ𝓏.',
+    formule:
+      'Avec deux variables, v(S) étant le score moyen quand les variables de S sont fixées : φₓ = [(v({X}) − v(∅)) + (v({X,Z}) − v({Z}))]/2. Score = v(∅) + φₓ + φ𝓏.',
     etapes: [
       'Pour f(x,z) = 2x + z + 2xz, des variables indépendantes valant ±1 de moyenne zéro et un cas (1, −1), le score de référence vaut 0.',
       'Fixer X seul donne 2. Fixer Z seul donne −1. Fixer les deux donne f(1, −1) = −1.',
@@ -215,7 +216,7 @@ export const fichesExplicabilite = [
     ],
     limite:
       'Une permutation marginale peut créer des combinaisons absentes des données. Décrivez le schéma (individuel, groupé ou conditionnel), le score et la population. Un résultat près de zéro peut provenir d’un substitut corrélé ou d’un modèle peu performant.',
-    fait: 'Dans la forêt de Breiman, l’importance par permutation mesure la dégradation sur les cas hors sac propres à chaque arbre. La variante sur un jeu distinct s’applique aussi à des modèles autres que les forêts.',
+    fait: 'Dans la forêt de Breiman, on mélange la variable chez les cas hors sac de chaque arbre, puis on mesure l’erreur du vote de ces arbres. La variante sur un jeu distinct s’applique aussi à des modèles autres que les forêts.',
     refs: ['ml-breiman', 'ml-permutation-doc'],
     liens: ['ml-shap', 'ml-ale', 'ml-ensembles', 'ml-validation'],
     atelier: { champs: [range('poids', 'Poids de X dans le modèle (%)', 50, 0, 100)], calcul: permutation },

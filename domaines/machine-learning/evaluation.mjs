@@ -17,21 +17,21 @@ import {
 export function validation({ observations, entrainement }) {
   const partApprentissage = entrainement / 100;
   const probabilite = 1 - (1 - partApprentissage) ** (observations - 1);
-  const x = (n) => 90 + 2.85 * n;
+  const x = (n) => 105 + 2.6 * n;
   const figure = svg(
     'Part des lignes test dont le groupe apparaît aussi dans l’apprentissage.',
-    txt(90, 27, 'Groupe déjà vu parmi les lignes test') +
-      txt(80, 68, 'Par ligne', 'end') +
-      rect(90, 51, 285, 23, pale) +
-      rect(90, 51, 285 * probabilite, 23, petrole) +
-      txt(384, 68, pct(probabilite)) +
-      txt(80, 106, 'Par groupe', 'end') +
-      rect(90, 90, 285, 23, pale) +
-      txt(384, 106, '0 %') +
+    txt(105, 27, 'Groupe déjà vu parmi les lignes test') +
+      txt(96, 68, 'Par ligne', 'end') +
+      rect(105, 51, 260, 23, pale) +
+      rect(105, 51, 260 * probabilite, 23, petrole) +
+      txt(372, 68, pct(probabilite)) +
+      txt(96, 106, 'Par groupe', 'end') +
+      rect(105, 90, 260, 23, pale) +
+      txt(372, 106, '0 %') +
       [0, 25, 50, 75, 100]
         .map((n) => line(x(n), 128, x(n), 133) + txt(x(n), 151, n + ' %', 'middle'))
         .join('') +
-      line(90, 128, 375, 128),
+      line(105, 128, 365, 128),
     440,
     165,
   );
@@ -180,7 +180,7 @@ export function calibration({ temperature }) {
         .map(
           (g) =>
             point(x(g.proba), y(g.observe), petrole, 6) +
-            txt(x(g.proba) + 10, y(g.observe) + 4, `n = ${g.total}`),
+            txt(x(g.proba) + 8, y(g.observe) + 19, `n = ${g.total}`),
         )
         .join(''),
   });
@@ -215,6 +215,9 @@ export function fraude({ taux, selection, cout, perte, budget }) {
   });
   const choix = politiquesEvaluees.find((politique) => politique.id === selection);
   const rapport = 208 / Math.max(budget, ...politiquesEvaluees.map((politique) => politique.alertes));
+  const trait = 173 + budget * rapport;
+  // Le nombre passe après le trait de capacité quand celui-ci tomberait dessus.
+  const placeDuNombre = (fin) => (trait > fin - 2 && trait < fin + 72 ? trait + 8 : fin + 8);
   const figure = svg(
     'Les deux politiques et la capacité de revue, comparées en nombre d’alertes attendues.',
     txt(173, 25, 'Alertes pour 100 000 transactions') +
@@ -225,15 +228,16 @@ export function fraude({ taux, selection, cout, perte, budget }) {
             txt(161, y + 15, m.titre, 'end') +
             rect(173, y, m.vp * rapport, 21, petrole) +
             rect(173 + m.vp * rapport, y, m.fp * rapport, 21, laiton) +
-            txt(181 + m.alertes * rapport, y + 15, fmt(m.alertes))
+            txt(placeDuNombre(173 + m.alertes * rapport), y + 15, fmt(m.alertes))
           );
         })
         .join('') +
-      line(173 + budget * rapport, 35, 173 + budget * rapport, 121, 'currentColor', 2, '5 4') +
-      txt(173, 143, 'Fraudes (pétrole), autres alertes (laiton)') +
-      txt(173, 166, 'Capacité (pointillés)'),
+      line(trait, 35, trait, 121, 'currentColor', 2, '5 4') +
+      txt(173, 143, 'Fraudes (pétrole)') +
+      txt(173, 166, 'Autres alertes (laiton)') +
+      txt(173, 189, 'Capacité (pointillés)'),
     470,
-    180,
+    203,
   );
   return {
     resultats: [
@@ -282,8 +286,8 @@ export const fichesEvaluation = [
       'Dans chaque pli, ajustez prétraitements, imputation et sélection sur la partie d’apprentissage. En validation imbriquée, utilisez les plis internes pour régler le modèle et les plis externes pour évaluer la procédure.',
     ],
     limite:
-      'La stratification équilibre les classes mais ne règle ni la dépendance de groupe ni la fuite temporelle. Rejouez les disponibilités réelles des variables et des labels. Une fois choisi, le protocole et le seuil doivent être verrouillés avant le test final.',
-    fait: 'Dans les simulations de Varma et Simon sans différence entre classes, 38 % des jeux d’entraînement donnaient au SVM réglé par validation croisée une erreur estimée inférieure à 30 %. Le test indépendant revenait au niveau du hasard.',
+      'La stratification garde les proportions des classes dans chaque pli. Elle ne règle ni la dépendance de groupe ni la fuite temporelle. Rejouez les disponibilités réelles des variables et des labels. Une fois choisi, le protocole et le seuil doivent être verrouillés avant le test final.',
+    fait: 'Dans des simulations de Varma et Simon, les deux classes ne diffèrent en rien. Quand la même validation croisée règle un SVM puis l’évalue, plus d’un jeu sur cinq affiche moins de 30 % d’erreur. Sur des cas nouveaux, l’erreur revient au hasard, 50 %.',
     refs: ['ml-varma'],
     liens: ['ml-mesures', 'ml-calibration', 'ml-fraude', 'ml-biais-variance'],
     atelier: {

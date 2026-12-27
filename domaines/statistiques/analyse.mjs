@@ -90,7 +90,8 @@ export function effets({ m1, m2, s1, s2, n1, n2 }) {
 // Repères de Cohen, lus sur la valeur affichée (3 décimales) pour que 0,5 reste « moyen ».
 export function repereCohen(d) {
   const a = Number(Math.abs(d).toLocaleString('en-US', { maximumFractionDigits: 3, useGrouping: false }));
-  const taille = a < 0.2 ? 'très petit' : a < 0.5 ? 'petit' : a < 0.8 ? 'moyen' : 'grand';
+  if (a < 0.2) return 'Effet sous le repère « petit » de Cohen';
+  const taille = a < 0.5 ? 'petit' : a < 0.8 ? 'moyen' : 'grand';
   return 'Effet ' + taille + ' selon les repères de Cohen';
 }
 
@@ -141,7 +142,15 @@ function densites({ m1, m2, s1, s2 }) {
   const pointille = (x, i, teinte, largeur, plus = '') =>
     '<line ' +
     plus +
-    ('x1="' + x + '" x2="' + x + '" y1="44" y2="147" stroke="' + teinte + '" stroke-width="' + largeur + '"') +
+    ('x1="' +
+      x +
+      '" x2="' +
+      x +
+      '" y1="44" y2="147" stroke="' +
+      teinte +
+      '" stroke-width="' +
+      largeur +
+      '"') +
     ' stroke-linecap="round" stroke-dasharray="0.1 7"' +
     (i ? ' stroke-dashoffset="3.55"' : '') +
     '/>';
@@ -169,7 +178,9 @@ function densites({ m1, m2, s1, s2 }) {
       moyennes.map((x, i) => pointille(x, i, couleur(i), 2.6, 'class="moyenne" ')).join('') +
       ligne(20, 147, 340, 147) +
       graduations(bas, haut)
-        .map((g) => ligne(+g.x.toFixed(2), 147, +g.x.toFixed(2), 152) + texte(+g.x.toFixed(2), 167, g.libelle))
+        .map(
+          (g) => ligne(+g.x.toFixed(2), 147, +g.x.toFixed(2), 152) + texte(+g.x.toFixed(2), 167, g.libelle),
+        )
         .join('') +
       texte(90, 16, 'Groupe 1 · trait plein') +
       texte(267, 16, 'Groupe 2 · tirets') +
@@ -317,6 +328,14 @@ export const sources = {
   'st-location': {
     texte: 'NIST/SEMATECH. (s. d.). Measures of location. e-Handbook of Statistical Methods (§ 1.3.5.1).',
     url: 'https://itl.nist.gov/div898/handbook/eda/section3/eda351.htm',
+  },
+  'st-cauchy': {
+    texte: 'NIST/SEMATECH. (s. d.). Cauchy distribution. e-Handbook of Statistical Methods (§ 1.3.6.6.3).',
+    url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3663.htm',
+  },
+  'st-anscombe-1973': {
+    texte: 'Anscombe, F. J. (1973). Graphs in statistical analysis. The American Statistician, 27(1), 17–21.',
+    url: 'https://doi.org/10.1080/00031305.1973.10478966',
   },
   'st-anscombe': {
     texte:
@@ -490,8 +509,8 @@ export const fiches = [
     ],
     limite:
       'Un point éloigné peut être réel. Vérifiez son origine avant toute exclusion. Le diviseur n − 1 vise la variance d’une population sous échantillonnage indépendant de même loi.',
-    fait: 'Le NIST illustre une limite extrême avec la loi de Cauchy. Sa médiane existe, alors que sa moyenne théorique n’existe pas.',
-    refs: ['st-location'],
+    fait: 'La loi de Cauchy est une limite extrême. Sa médiane existe, alors que sa moyenne théorique n’est pas définie.',
+    refs: ['st-cauchy', 'st-location'],
     liens: ['correlation', 'prob-esperance'],
     atelier: {
       champs: [
@@ -500,7 +519,7 @@ export const fiches = [
       calcul: ({ valeurs }) => {
         const x = entree(valeurs).sort((a, b) => a - b),
           n = x.length,
-          m = moyenne(x),
+          m = x[0] + moyenne(x.map((z) => z - x[0])),
           med = (x[Math.floor((n - 1) / 2)] + x[Math.floor(n / 2)]) / 2;
         const v = somme(x.map((z) => (z - m) ** 2)) / (n - 1);
         const p = (z) => (x.at(-1) === x[0] ? 180 : 22 + (316 * (z - x[0])) / (x.at(-1) - x[0]));
@@ -558,7 +577,7 @@ export const fiches = [
     limite:
       'La pente dépend des unités. Une corrélation élevée ne démontre aucune causalité. Examinez la forme, les résidus et les observations influentes avant toute prédiction.',
     fait: 'En 1973, Francis Anscombe a publié quatre séries aux résumés statistiques presque identiques. Les valeurs de ces quatre graphiques proviennent de ce quartet, diffusé avec R.',
-    refs: ['st-anscombe'],
+    refs: ['st-anscombe-1973', 'st-anscombe'],
     liens: ['math-projection', 'ml-biais-variance'],
     atelier: {
       champs: [
@@ -579,7 +598,7 @@ export const fiches = [
     situation: 'Quelle incertitude entoure un pourcentage ?',
     mots: ['IC95', 'fréquence', 'sondage', 'proportion', 'confiance'],
     resume:
-      'Le nombre de réponses compte autant que le pourcentage observé. Essayez zéro succès sur dix essais. L’intervalle reste ouvert vers les proportions positives.',
+      'Le nombre de réponses compte autant que le pourcentage observé. Essayez zéro succès sur dix essais. La borne haute reste au-dessus de zéro.',
     formule: 'p̂ = k/n  ·  IC = [p̂ + z²/(2n) ± z √(p̂(1 − p̂)/n + z²/(4n²))] / (1 + z²/n)',
     etapes: [
       'Sur 20 pièces, 4 présentent un défaut. La proportion observée vaut 0,20.',
@@ -588,7 +607,7 @@ export const fiches = [
     ],
     limite:
       'Le modèle suppose des essais de Bernoulli indépendants, de même probabilité. La couverture est approximative. Un sondage pondéré ou en grappes demande une autre estimation.',
-    fait: 'Le NIST signale une confusion fréquente entre les méthodes de Wilson et d’Agresti-Coull. Le calcul présenté ici inverse le test de score de Wilson.',
+    fait: 'D’anciennes versions du manuel du NIST appelaient cette méthode « Agresti-Coull ». Le nom courant est aujourd’hui « méthode de Wilson ». Le calcul présenté ici inverse le test de score de Wilson.',
     refs: ['st-wilson'],
     liens: ['prob-binomiale', 'prob-bernoulli'],
     atelier: {

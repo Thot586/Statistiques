@@ -29,6 +29,7 @@ for (const nom of [
   'illustrations/pieces.json',
   'vendor',
   'domaines/index.mjs',
+  'domaines/nombres.mjs',
   'domaines/notions.mjs',
 ])
   copier(nom);

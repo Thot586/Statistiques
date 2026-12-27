@@ -38,11 +38,11 @@ export function convolution({ position, orientation, filtre, pas }) {
     'Une image de cinq pixels de côté, le noyau trois par trois, et la carte calculée.',
     txt(21, 27, 'Image 5 × 5') +
       txt(181, 27, 'Noyau 3 × 3') +
-      txt(313, 27, 'Carte calculée') +
+      txt(414, 27, 'Carte calculée', 'end') +
       grille(image, 21, 44, 26) +
       grille(kernel, 181, 44, 29, 2) +
       grille(carte, 313, 44, 29, Math.max(1, maximum)) +
-      txt(21, 205, '0 = sombre, 1 = clair'),
+      txt(21, 205, '0 et 1 : valeurs des pixels'),
     420,
     218,
   );
@@ -132,7 +132,7 @@ export function gradcam({ classe, echelle }) {
     rang.map((_, j) => cartesActivation.reduce((total, carte, k) => total + poids[k] * carte[i][j], 0)),
   );
   const cam = brute.map((rang) => rang.map((v) => Math.max(0, v)));
-  const maximum = Math.max(...cam.flat(), 1);
+  const maximum = Math.max(...cam.flat()) || 1;
   const figure = svg(
     'Deux cartes d’activation et leur combinaison pondérée après écrêtage des valeurs négatives.',
     txt(24, 27, 'Canal A₁') +
@@ -195,7 +195,7 @@ export const fichesVision = [
           ['vertical', 'Vertical'],
           ['horizontal', 'Horizontal'],
         ]),
-        range('position', 'Première colonne ou ligne claire', 3, 2, 5),
+        range('position', 'Première colonne ou ligne à 1', 3, 2, 5),
         select('filtre', 'Type de noyau', 'vertical', [
           ['vertical', 'Sobel vertical'],
           ['horizontal', 'Sobel horizontal'],
@@ -252,7 +252,8 @@ export const fichesVision = [
     mots: ['Grad-CAM', 'carte de chaleur', 'explicabilité', 'saillance', 'logit', 'activation map'],
     resume:
       'Grad-CAM transforme le gradient d’un score de classe en un poids par canal convolutif. La somme des cartes de canal pondérées, rectifiée, montre les régions associées à des contributions positives à ce score.',
-    formule: 'αₖ = moyenneᵢⱼ(∂s_c/∂Aₖᵢⱼ). Grad-CAM = ReLU(Σₖ αₖ Aₖ).',
+    formule:
+      'αₖ = moyenneᵢⱼ(∂s_c/∂Aₖᵢⱼ). Grad-CAM = ReLU(Σₖ αₖ Aₖ). s_c est le score de la classe avant softmax, et A les cartes d’une couche convolutive, en général la dernière.',
     etapes: [
       'Pour la classe A, les quatre gradients de A₁ valent [2, 0, 1, 1], ceux de A₂ valent [−1, −1, 0, 0]. Les poids moyens sont 1 et −0,5.',
       'Au coin supérieur gauche, les activations sont 2 et 0 : 1 × 2 − 0,5 × 0 = 2. À droite, elles sont 0 et 2 : la combinaison donne −1.',

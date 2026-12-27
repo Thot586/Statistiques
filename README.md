@@ -14,7 +14,7 @@ L’accueil propose cinq domaines et une entrée **Trouver une méthode**. La ba
 | Machine learning | 12 | Choisir un modèle, évaluer les erreurs, détecter une fraude, comprendre la dimension, expliquer un score |
 | Deep learning | 10 | Entraîner un réseau, traiter une image ou un texte, interpréter les contributions |
 
-Le glossaire rassemble 135 notions avec leurs domaines. La bibliographie contient 100 adresses distinctes. Les liens **Source** des encadrés renvoient à la première référence de chaque fiche. Les exemples numériques de calcul sont pédagogiques. Les usages documentés sont signalés séparément.
+Le glossaire rassemble 135 notions avec leurs domaines. La bibliographie contient 103 adresses distinctes. Les liens **Source** des encadrés renvoient à la première référence de chaque fiche. Les exemples numériques de calcul sont pédagogiques. Les usages documentés sont signalés séparément.
 
 ### Trois parcours de vérification
 

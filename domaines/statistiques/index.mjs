@@ -133,7 +133,7 @@ export const glossaire = {
     'Dans un tableau d’accord 2 × 2, ils indiquent combien de fois chaque juge a dit oui ou non.',
   ],
   'Kappa de Cohen': [
-    'Proportion du surplus d’accord au-dessus d’une référence calculée à partir des marginales.',
+    'Part du surplus d’accord possible qui est obtenue, au-dessus d’une référence calculée à partir des marginales.',
     'Un kappa nul signifie que l’accord observé égale cette référence. Une valeur négative indique un accord inférieur à cette référence.',
   ],
   McNemar: [

@@ -87,7 +87,7 @@ export function knn({ x, y, k, metrique }) {
     ],
     lecture: egalite
       ? 'Une égalité de distance touche le dernier voisin. L’ordre fixe du tableau départage les points à la frontière.'
-      : `Les ${k} voisins donnent la majorité à la classe ${classe}. Déplacez le point pour voir la frontière de décision.`,
+      : `Avec k = ${k}, la majorité va à la classe ${classe}. Déplacez le point pour voir quand la classe change.`,
     figure,
   };
 }
@@ -141,7 +141,7 @@ export function svm({ c, bruit }) {
         `${2 * marges.filter((m) => w * m < 1 - 1e-10).length} / ${2 * marges.length}`,
       ],
     ],
-    lecture: `Dans ce jeu symétrique, le seuil reste à x = 0. ${
+    lecture: `Dans ce jeu symétrique, on garde le seuil à x = 0. ${
       distance > 5
         ? 'Les lignes de marge tombent en dehors du cadre.'
         : 'Les pointillés marquent les positions où le score vaut −1 et +1.'
@@ -390,14 +390,14 @@ export const fichesModeles = [
     resume:
       'Pour l’erreur quadratique, le biais mesure l’écart de la prédiction moyenne à la cible, et la variance mesure les fluctuations des prédictions entre jeux d’apprentissage. Le bruit de la nouvelle observation s’ajoute à ces deux erreurs.',
     formule:
-      'E[(Y − f̂)²] = (E[f̂] − f)² + Var(f̂) + σ², pour un nouveau Y de moyenne f indépendant de l’apprentissage.',
+      'E[(Y − f̂)²] = (E[f̂] − f)² + Var(f̂) + σ², pour un nouveau Y de moyenne f et de variance σ², indépendant de l’apprentissage.',
     etapes: [
       'Sur des données indépendantes de moyenne θ = 2 et d’écart-type σ = 3, prenez n = 4 et prédisez par a fois la moyenne du jeu d’apprentissage.',
       'Avec a = 0,5, la prédiction moyenne est 1. Le biais vaut −1 et son carré vaut 1. Sa variance vaut 0,5² × 9/4 = 0,5625.',
-      'Pour une nouvelle observation, l’erreur quadratique moyenne vaut 1 + 0,5625 + 9 = 10,5625. Avec a = 1, elle vaut 11,25 malgré un biais nul. Le meilleur a ici est 4/(4 + 2,25) = 0,64.',
+      'Pour une nouvelle observation, l’erreur quadratique moyenne vaut 1 + 0,5625 + 9 = 10,5625. Avec a = 1, elle vaut 11,25 malgré un biais nul. Si l’on connaissait θ, le meilleur a serait 4/(4 + 2,25) = 0,64.',
     ],
     limite:
-      'L’espérance et la variance sont prises sur des entraînements répétés au même point de prédiction. La somme simple vaut pour la perte quadratique et une cible indépendante. La forme de la courbe dépend de la procédure, des données et de la famille de modèles.',
+      'Au même point de prédiction, les moyennes portent sur des entraînements répétés et sur la nouvelle observation. La somme simple vaut pour la perte quadratique et une cible indépendante. La forme de la courbe dépend de la procédure, des données et de la famille de modèles.',
     fait: 'Geman, Bienenstock et Doursat ont présenté en 1992 la décomposition dans le cadre de la régression non paramétrique et l’ont illustrée par des expériences sur des données artificielles et des chiffres manuscrits.',
     refs: ['ml-geman'],
     liens: ['ml-knn', 'ml-ensembles', 'dl-generalisation', 'ml-validation', 'prob-esperance'],
@@ -426,7 +426,7 @@ export const fichesModeles = [
       'CatBoost',
     ],
     resume:
-      'La forêt aléatoire combine des arbres qui diffèrent par leurs données et les variables candidates aux divisions. Le boosting ajoute des arbres qui suivent le gradient de la perte courante.',
+      'La forêt aléatoire combine des arbres qui diffèrent par leurs données et les variables candidates aux divisions. Le boosting ajoute des arbres qui descendent le gradient de la perte courante.',
     formule:
       'Forêt : Var(moyenne) = σ²[ρ + (1−ρ)/m] si les m prédictions ont variance σ² et corrélation commune ρ. Boosting : Fₘ = Fₘ₋₁ + ν hₘ.',
     etapes: [

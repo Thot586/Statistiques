@@ -18,19 +18,19 @@ export function attention({ q1, q2, position, masque }) {
   const sortie = [0, 1].map((j) => valeurs.reduce((somme, v, i) => somme + v[j] * poids[i], 0));
   const figure = svg(
     'Poids affectés à chacune des trois valeurs. Les positions masquées ont un poids nul.',
-    txt(112, 25, 'Poids d’attention') +
+    txt(105, 25, 'Poids d’attention') +
       poids
         .map((p, i) => {
           const y = 44 + 36 * i;
           return (
-            txt(104, y + 15, `Position ${i + 1}`, 'end') +
-            rect(112, y, 229, 22, pale) +
-            rect(112, y, 229 * p, 22, petrole) +
-            txt(352, y + 15, logits[i] === -Infinity ? 'masquée' : pct(p))
+            txt(97, y + 15, `Position ${i + 1}`, 'end') +
+            rect(105, y, 226, 22, pale) +
+            rect(105, y, 226 * p, 22, petrole) +
+            txt(340, y + 15, logits[i] === -Infinity ? 'masquée' : pct(p))
           );
         })
         .join('') +
-      txt(112, 176, `Sortie : (${sortie.map(fmt).join(' ; ')})`),
+      txt(105, 176, `Sortie : (${sortie.map(fmt).join(' ; ')})`),
     420,
     195,
   );
@@ -139,21 +139,21 @@ export function langage({ temperature, top, tirage }) {
   }
   const figure = svg(
     'Comparaison des probabilités du prochain token avant et après filtrage des candidats.',
-    txt(88, 23, 'Distribution complète (pétrole) · après top-k (laiton)') +
+    txt(88, 23, 'Complète (pétrole) · après top-k (laiton)') +
       p
         .map((valeur, i) => {
-          const y = 40 + i * 44;
+          const y = 40 + i * 52;
           return (
-            txt(78, y + 18, motsSortie[i], 'end') +
-            rect(90, y, 260 * valeur, 12, petrole) +
-            rect(90, y + 14, 260 * echantillon[i], 12, laiton) +
-            txt(360, y + 11, pct(valeur)) +
-            txt(360, y + 25, pct(echantillon[i]))
+            txt(78, y + 23, motsSortie[i], 'end') +
+            rect(90, y, 260 * valeur, 16, petrole) +
+            rect(90, y + 19, 260 * echantillon[i], 16, laiton) +
+            txt(360, y + 14, pct(valeur)) +
+            txt(360, y + 33, pct(echantillon[i]))
           );
         })
         .join(''),
     425,
-    184,
+    192,
   );
   return {
     resultats: [
@@ -164,7 +164,7 @@ export function langage({ temperature, top, tirage }) {
       ['Perplexité sur les trois cibles', fmt(Math.exp(entropie))],
     ],
     lecture:
-      'La température modifie l’écart entre les probabilités. Le filtre top-k s’applique au tirage, tandis que la perplexité utilise toute la distribution avant ce filtre.',
+      'La température modifie l’écart entre les probabilités, et donc la perplexité. Le filtre top-k ne change que le tirage. Ici, les mots attendus sont les plus probables : baisser la température baisse la perplexité, sans améliorer le modèle.',
     figure,
   };
 }

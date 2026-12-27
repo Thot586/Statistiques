@@ -109,6 +109,32 @@ test('ANOVA à trois groupes, somme des carrés, loi F et variance nulle', () =>
       [3, 3],
     ]),
   );
+  // 0,1 n'est pas exact en binaire : des mesures égales ne doivent pas laisser de reste.
+  for (const groupes of [
+    [
+      [0.1, 0.1, 0.1],
+      [0.1, 0.1, 0.1],
+      [0.1, 0.1, 0.1],
+    ],
+    [
+      [0.1, 0.1, 0.1],
+      [0.2, 0.2, 0.2],
+      [0.3, 0.3, 0.3],
+    ],
+  ])
+    assert.throws(() => analyseGroupes(groupes), /variance à l’intérieur/);
+});
+test('Un événement certain vaut 100 %, et un arrondi à zéro perd son signe', () => {
+  const resultat = (id, v, nom) =>
+    parId
+      .get(id)
+      .atelier.calcul(v)
+      .resultats.find(([n]) => n.startsWith(nom))[1]
+      .replace(/\s/gu, ' ');
+  assert.equal(resultat('prob-binomiale', { n: 1, p: 30, k: 0 }, 'Au moins'), '100 %');
+  assert.equal(resultat('prob-binomiale', { n: 7, p: 30, k: 7 }, 'Au plus'), '100 %');
+  assert.equal(resultat('prob-hypergeometrique', { N: 4, K: 1, n: 2, k: 0 }, 'Au moins'), '100 %');
+  assert.equal(resultat('prob-tlc', { n: 5, p: 50, k: 2 }, 'Écart approximation'), '0 points de pourcentage');
 });
 test('Inflation de variance, lien logistique et exposition de Poisson', () => {
   const valeurs = (id, v) =>

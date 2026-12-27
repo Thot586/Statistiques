@@ -59,7 +59,7 @@ export const choixClasses = {
   ],
   limite:
     'Comparez les vraisemblances calculées sur les mêmes données, avec la même convention. Pour des trajectoires, n représente ici les personnes indépendantes. Proc Traj exprime le BIC comme ln L − (k/2) ln n, ce qui conduit à préférer la valeur la plus grande à n identique. Vérifiez la réplication de la meilleure log-vraisemblance à partir de plusieurs départs et la stabilité des petites classes.',
-  fait: 'Dans une étude de simulation de trois familles de modèles de mélange et trois tailles d’échantillon (200, 500 et 1 000), Nylund et ses collègues ont trouvé que le BIC identifiait le mieux le nombre de classes parmi les critères d’information évalués. Ce résultat dépend des scénarios simulés.',
+  fait: 'Dans une étude de simulation de trois familles de modèles de mélange et trois tailles d’échantillon (200, 500 et 1 000), Nylund et ses collègues ont trouvé que le BIC identifiait le mieux le nombre de classes parmi les critères d’information évalués, et que le test du rapport de vraisemblances par bootstrap était un indicateur très constant. Ces résultats dépendent des scénarios simulés.',
   refs: [
     'stat-nylund-2007',
     'stat-akaike-1974',

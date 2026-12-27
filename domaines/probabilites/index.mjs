@@ -47,6 +47,11 @@ const nist = (chapitre, document, titre) => ({
 
 export const sources = {
   'prob-evenements': psu('02', 'Properties of probability'),
+  'prob-trois-evenements': {
+    texte:
+      'Tsitsiklis, J. (2018). S07.1 The inclusion-exclusion formula [Vidéo]. In Introduction to probability (RES.6-012). MIT OpenCourseWare.',
+    url: 'https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-inclusion-exclusion-formula/',
+  },
   'prob-condition': psu('04', 'Conditional probability'),
   'prob-bayes': psu('06', 'Bayes’ theorem'),
   'prob-esperance': psu('08', 'Mathematical expectation'),
@@ -68,8 +73,8 @@ export const sources = {
   'prob-beta': nist('eda/section3', 'eda366h', 'Beta distribution'),
   'prob-conjugaison': {
     texte:
-      'The Pennsylvania State University, Department of Statistics. (s. d.). Bayesian inference for categorical data. STAT 504: Analysis of discrete data.',
-    url: 'https://online.stat.psu.edu/onlinecourses/sites/stat504/files/lesson03/bayes.pdf',
+      'Zabell, S. L. (2005). The rule of succession. In Symmetry and its discontents: Essays on the history of inductive probability (pp. 38–73). Cambridge University Press.',
+    url: 'https://doi.org/10.1017/CBO9780511614293.003',
   },
   'prob-gamma': nist('apr/section1', 'apr165', 'Gamma'),
   'prob-secours': nist('apr/section1', 'apr185', 'Standby model'),
@@ -106,7 +111,7 @@ export const fiches = [
     limite:
       'Les parts doivent être mesurées sur le même ensemble. La part commune est au plus le plus petit des deux pourcentages, et au moins leur somme moins 100 % lorsque cette somme dépasse 100 %.',
     fait: 'La règle d’inclusion-exclusion s’étend à trois événements. On enlève les trois intersections deux à deux, puis on rajoute l’intersection des trois.',
-    refs: ['prob-evenements'],
+    refs: ['prob-trois-evenements', 'prob-evenements'],
     liens: ['prob-conditionnelle'],
     atelier: {
       champs: champsEvenements,
@@ -208,7 +213,7 @@ export const fiches = [
     ],
     limite:
       'Les trois entrées doivent correspondre à la population et au détecteur étudiés. Si aucune alerte n’est possible, la probabilité conditionnelle est indéfinie.',
-    fait: 'La formule se généralise à plusieurs causes possibles. Le cours de Penn State calcule la provenance d’une pièce défectueuse parmi plusieurs sources de production en additionnant leurs contributions au dénominateur.',
+    fait: 'La formule vaut aussi pour plusieurs causes, si elles s’excluent et couvrent tous les cas. Le cours de Penn State calcule la provenance d’une pièce défectueuse parmi plusieurs sources de production en additionnant leurs contributions au dénominateur.',
     refs: ['prob-bayes'],
     liens: ['prob-conditionnelle', 'prob-beta'],
     atelier: {
@@ -253,7 +258,7 @@ export const fiches = [
     mots: ['moyenne théorique', 'moment', 'variance', 'écart-type', 'linéarité'],
     resume:
       'L’espérance est une moyenne pondérée par les probabilités. La variance pondère les écarts au carré autour de cette moyenne. Sa racine, l’écart-type, est dans la même unité que la variable.',
-    formule: 'μ = E[X] = Σₓ x P(X = x) · Var(X) = E[(X − μ)²] = E[X²] − μ²',
+    formule: 'Si X est discrète : μ = E[X] = Σₓ x P(X = x) · Var(X) = E[(X − μ)²] = E[X²] − μ²',
     etapes: [
       'Une option donne −2 points dans 75 % des cas et +4 points dans 25 % des cas.',
       'Pondérez les deux gains. E[X] = −2 × 0,75 + 4 × 0,25 = −0,5 point.',
@@ -261,7 +266,7 @@ export const fiches = [
     ],
     limite:
       'L’espérance et la variance ne sont pas finies pour toutes les lois. Les espérances s’additionnent lorsqu’elles existent, même si les variables sont dépendantes. La variance d’une somme inclut généralement un terme de covariance.',
-    fait: 'La fonction X ↦ X² donne le deuxième moment brut. Soustraire le carré du premier moment permet de retrouver la variance, si le deuxième moment est fini.',
+    fait: 'La moyenne de X² est le deuxième moment brut. Soustraire le carré du premier moment permet de retrouver la variance, si le deuxième moment est fini.',
     refs: ['prob-esperance'],
     liens: ['prob-bernoulli', 'prob-tlc'],
     atelier: {
@@ -370,8 +375,8 @@ export const fiches = [
         return {
           resultats: [
             probabilite(`Exactement ${k}`, masses[k]),
-            probabilite(`Au plus ${k}`, somme(masses.slice(0, k + 1))),
-            probabilite(`Au moins ${k}`, somme(masses.slice(k))),
+            probabilite(`Au plus ${k}`, k === n ? 1 : somme(masses.slice(0, k + 1))),
+            probabilite(`Au moins ${k}`, k === 0 ? 1 : somme(masses.slice(k))),
             mesure('Nombre moyen de succès', n * q),
             mesure('Variance', n * q * (1 - q)),
           ],
@@ -474,7 +479,7 @@ export const fiches = [
         return {
           resultats: [
             probabilite(`Exactement ${k}`, hypergeometrique(N, K, n, k)),
-            probabilite(`Au moins ${k}`, somme(masses.slice(Math.max(0, k - min)))),
+            probabilite(`Au moins ${k}`, k <= min ? 1 : somme(masses.slice(k - min))),
             mesure('Nombre moyen', (n * K) / N),
             ['Valeurs possibles', `${min} à ${max}`],
           ],
@@ -607,7 +612,7 @@ export const fiches = [
   {
     id: 'prob-normale',
     titre: 'Loi normale',
-    situation: 'Quelle part d’une distribution symétrique se situe entre deux bornes ?',
+    situation: 'Quelle part d’une loi normale se situe entre deux bornes ?',
     mots: ['gaussienne', 'normale', 'cloche', 'écart-type', 'score z', 'centrer réduire'],
     resume:
       'La loi normale est symétrique et décrite par sa moyenne μ et son écart-type σ. Centrer et réduire traduit les bornes en nombre d’écarts-types par rapport à la moyenne.',
@@ -781,7 +786,7 @@ export const fiches = [
     ],
     limite:
       'Pour le calcul via Poisson, la forme est un entier positif. La famille gamma accepte aussi des formes non entières. Certaines références emploient l’échelle 1/λ à la place du taux λ.',
-    fait: 'En fiabilité, le modèle de secours du NIST donne une durée totale gamma lorsque des composants de même durée de vie exponentielle indépendante entrent successivement en service après chaque panne.',
+    fait: 'En fiabilité, des composants identiques peuvent se relayer l’un après l’autre. Si leurs durées de vie sont exponentielles et indépendantes, et si la réserve et le relais ne tombent jamais en panne, la durée totale suit une loi gamma.',
     refs: ['prob-secours', 'prob-gamma'],
     liens: ['prob-poisson', 'prob-exponentielle'],
     atelier: {
@@ -810,7 +815,7 @@ export const fiches = [
             mesure('Attente moyenne', forme / lambda),
             mesure('Variance', forme / lambda ** 2),
           ],
-          lecture: `Le temps moyen jusqu’au succès numéro ${forme} est ${nombre(forme / lambda)}. L’aire remplie montre la partie visible après ${nombre(t)} unités de temps.`,
+          lecture: `Le temps moyen jusqu’à l’événement numéro ${forme} est ${nombre(forme / lambda)}. L’aire remplie montre la partie visible après ${nombre(t)} unités de temps.`,
           figure: densite({
             f: (x) => lambda * poisson(lambda * x, forme - 1),
             a: t,
@@ -1009,7 +1014,7 @@ export const fiches = [
       'Avec (5,5 − 5) / √2,5 ≈ 0,316, le cumul normal vaut environ 62,41 %. Modifiez n et p pour voir évoluer l’écart.',
     ],
     limite:
-      'Le théorème porte sur l’échantillonnage de la moyenne, même si les observations ne suivent pas une loi normale. Aucun seuil n universel ne garantit une approximation précise. Une forte asymétrie, les queues ou la dépendance peuvent changer la qualité de l’approximation.',
+      'Le théorème décrit la loi de la moyenne, même si les observations ne suivent pas une loi normale. Aucun seuil n universel ne garantit une approximation précise. Une forte asymétrie, les queues ou la dépendance peuvent changer la qualité de l’approximation.',
     fait: 'Pour approcher une variable discrète par une normale, Penn State illustre la correction de continuité. Pour une masse au point entier k, on calcule l’aire normale entre k − 0,5 et k + 0,5.',
     refs: ['prob-approx', 'prob-tlc'],
     liens: ['prob-binomiale', 'prob-normale', 'prob-esperance'],
@@ -1037,7 +1042,10 @@ export const fiches = [
           resultats: [
             probabilite(`Au plus ${k}, binomiale exacte`, exacte),
             probabilite('Approximation normale corrigée', normale),
-            [`Écart approximation − valeur exacte`, `${nombre(ecart)} points de pourcentage`],
+            [
+              `Écart approximation − valeur exacte`,
+              `${nombre(Math.abs(ecart) < 5e-6 ? 0 : ecart)} points de pourcentage`,
+            ],
             mesure('Écart-type du nombre de succès', sigma),
           ],
           lecture: `Les barres sont binomiales. Les points donnent les masses normales entre deux demi-entiers. Le cumul de la normale inclut aussi sa queue sous −0,5, hors du support binomial.`,

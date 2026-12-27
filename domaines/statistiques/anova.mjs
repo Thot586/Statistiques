@@ -18,9 +18,16 @@ const moy = (x) => somme(x) / x.length;
 const fmt = (x) => x.toLocaleString('fr-FR', { maximumFractionDigits: 4 });
 export function analyseGroupes(groupes) {
   const ensemble = groupes.flat(),
-    global = moy(ensemble),
-    moyennes = groupes.map(moy);
-  const intra = somme(groupes.map((g, i) => somme(g.map((x) => (x - moyennes[i]) ** 2))));
+    // Les écarts partent de la première mesure : des mesures égales donnent alors exactement zéro.
+    ecartMoyen = (g, depart) => moy(g.map((x) => x - depart)),
+    global = ensemble[0] + ecartMoyen(ensemble, ensemble[0]),
+    moyennes = groupes.map((g) => g[0] + ecartMoyen(g, g[0]));
+  const intra = somme(
+    groupes.map((g) => {
+      const m = ecartMoyen(g, g[0]);
+      return somme(g.map((x) => (x - g[0] - m) ** 2));
+    }),
+  );
   if (!intra)
     throw Error(
       'La variance à l’intérieur des groupes est nulle. Le test F usuel ne peut pas être appliqué.',
@@ -49,7 +56,7 @@ export const fiches = [
     ],
     limite:
       'Le test classique suppose des erreurs indépendantes, normales et de variance commune. Il ne désigne pas les groupes différents. Prévoyez les contrastes utiles et tenez compte des comparaisons multiples. η² décrit la part observée de variation entre groupes.',
-    fait: 'Le manuel NIST détaille la reconstitution de la table d’analyse de variance à partir des totaux des groupes. Son exemple à trois traitements sépare une somme de carrés de 27,897 entre traitements et de 17,54 au sein des traitements.',
+    fait: 'Le manuel NIST détaille la reconstitution de la table d’analyse de variance à partir des totaux des groupes. Son exemple à trois traitements sépare une somme de carrés de 27,897 entre traitements et de 17,452 au sein des traitements.',
     refs: ['st-anova', 'st-effect'],
     liens: ['welch', 'prob-fisher'],
     atelier: {
