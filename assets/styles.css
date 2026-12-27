@@ -835,6 +835,36 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Un graphique rétrécit avec sa carte, et son texte aussi. En carte étroite, le texte est agrandi dans l'unité du
+   dessin (la largeur de son viewBox) pour mesurer 13 px au moins à l'écran. */
+@container panneau (max-width:28rem) {
+  .figure svg:is([viewBox^='0 0 42'], [viewBox^='0 0 43']) text {
+    font-size: 15.2px;
+  }
+  .figure svg:is([viewBox^='0 0 44'], [viewBox^='0 0 45'], [viewBox^='0 0 47']) text {
+    font-size: 16.6px;
+  }
+}
+@container panneau (max-width:22rem) {
+  .figure {
+    margin-inline: -0.7rem;
+  }
+  .figure > .defilement {
+    margin-inline: 0.7rem;
+  }
+  .figure svg[viewBox^='0 0 36'] text {
+    font-size: 14.6px;
+  }
+  .figure svg:is([viewBox^='0 0 42'], [viewBox^='0 0 43']) text {
+    font-size: 17.4px;
+  }
+  .figure svg:is([viewBox^='0 0 44'], [viewBox^='0 0 45']) text {
+    font-size: 18.2px;
+  }
+  .figure svg[viewBox^='0 0 47'] text {
+    font-size: 19px;
+  }
+}
 /* Au téléphone, les mesures restent sur 2 colonnes égales. */
 @container panneau (max-width:22rem) {
   .mesures {

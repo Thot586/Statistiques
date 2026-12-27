@@ -117,8 +117,8 @@ export function generalisation({ lambda, eta, etapes }) {
     annotations: (x, y) =>
       point(x(etapes), y(perteJuste(etapes))) +
       point(x(etapes), y(perteTrain(etapes)), laiton) +
-      txt(143, 45, 'Validation (plein)') +
-      txt(259, 45, 'Apprentissage (tirets)'),
+      txt(200, 40, 'Validation (plein)') +
+      txt(200, 60, 'Apprentissage (tirets)'),
   });
   return {
     resultats: [

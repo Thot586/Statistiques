@@ -11,7 +11,7 @@ export function shap({ signeX, signeZ, correlation, regle }) {
   const prediction = modele(x, z);
   const phiX = (vX - base + (prediction - vZ)) / 2;
   const phiZ = (vZ - base + (prediction - vX)) / 2;
-  const xpx = (v) => 253 + 22 * v;
+  const xpx = (v) => 258 + 22 * v;
   const barres = [
     ['Référence', 0, base],
     ['Contribution X', base, base + phiX],
@@ -25,7 +25,7 @@ export function shap({ signeX, signeZ, correlation, regle }) {
         .map(([titre, debut, fin], i) => {
           const y = 33 + i * 36;
           return (
-            txt(110, y + 15, titre, 'end') +
+            txt(124, y + 15, titre, 'end') +
             rect(
               xpx(Math.min(debut, fin)),
               y,
@@ -33,12 +33,12 @@ export function shap({ signeX, signeZ, correlation, regle }) {
               20,
               fin >= debut ? petrole : laiton,
             ) +
-            txt(405, y + 15, fmt(fin - debut), 'end')
+            txt(412, y + 15, fmt(fin - debut), 'end')
           );
         })
         .join('') +
       [-5, -2.5, 0, 2.5, 5].map((v) => txt(xpx(v), 202, fmt(v), 'middle')).join('') +
-      txt(405, 224, 'Score du modèle', 'end'),
+      txt(412, 224, 'Score du modèle', 'end'),
   );
   return {
     resultats: [

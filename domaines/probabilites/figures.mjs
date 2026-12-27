@@ -16,8 +16,8 @@ const gradu = (x) =>
     : graduations.format(x)
   ).replace('-', '−');
 const pix = (x) => Number(x.toFixed(3));
-const svg = (contenu, label) =>
-  `<svg viewBox="0 0 448 242" role="img" aria-label="${label}">${contenu}</svg>`;
+const svg = (contenu, label, hauteur = 242) =>
+  `<svg viewBox="0 0 448 ${hauteur}" role="img" aria-label="${label}">${contenu}</svg>`;
 const trait = (x1, y1, x2, y2, couleur = encre, attributs = '') =>
   `<line x1="${pix(x1)}" y1="${pix(y1)}" x2="${pix(x2)}" y2="${pix(y2)}" stroke="${couleur}" ${attributs}/>`;
 const texte = (x, y, contenu, attributs = '') =>
@@ -139,9 +139,17 @@ export function densite({
   return svg(dessin + surface + courbe + autre + repere, label);
 }
 
+// Dans le dessin, une décimale suffit : la valeur exacte est dans les résultats, juste à côté.
+const uneDecimale = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+function pourcentCourt(p) {
+  if (p > 0 && p < 0.0005) return '&lt; 0,1 %';
+  if (p < 1 && p > 0.9995) return '&gt; 99,9 %';
+  return `${uneDecimale.format(p * 100)} %`;
+}
+
 export function parts(lignes, label) {
-  const debut = 165,
-    longueur = 190;
+  const debut = 190,
+    longueur = 160;
   const barres = lignes
     .map(([legende, p], i) => {
       const y = 31 + 39 * i;
@@ -149,9 +157,9 @@ export function parts(lignes, label) {
         texte(8, y + 6, legende) +
         `<rect x="${debut}" y="${y - 7}" width="${longueur}" height="14" fill="${encre}" fill-opacity="0.1"/>` +
         `<rect x="${debut}" y="${y - 7}" width="${pix(p * longueur)}" height="14" fill="${petrole}"/>` +
-        texte(440, y + 6, pourcent(p).replace('<', '&lt;'), 'text-anchor="end"')
+        texte(440, y + 6, pourcentCourt(p), 'text-anchor="end"')
       );
     })
     .join('');
-  return svg(barres, label);
+  return svg(barres, label, 22 + 39 * lignes.length);
 }

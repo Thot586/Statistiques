@@ -38,7 +38,7 @@ export function convolution({ position, orientation, filtre, pas }) {
     'Une image de cinq pixels de côté, le noyau trois par trois, et la carte calculée.',
     txt(21, 27, 'Image 5 × 5') +
       txt(181, 27, 'Noyau 3 × 3') +
-      txt(313, 27, 'Carte calculée') +
+      txt(414, 27, 'Carte calculée', 'end') +
       grille(image, 21, 44, 26) +
       grille(kernel, 181, 44, 29, 2) +
       grille(carte, 313, 44, 29, Math.max(1, maximum)) +
