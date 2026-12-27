@@ -115,12 +115,17 @@ header {
 .navigation :is(button, a) {
   min-height: var(--hauteur-touche);
 }
+/* La maison, la flèche et les touches des panneaux gardent leur dessin de touche. */
+/* Sans leur marge de relief : la barre garde sa hauteur, et la tête d'un panneau reste basse. */
+:is(#lx, body.luxe) .navigation :is(.barre-accueil, .barre-retour, .flottant button.lx-touche) {
+  margin-block: 0;
+}
 :is(#lx, body.luxe) .navigation a:not(.lx-touche) {
   text-decoration: none;
 }
-.navigation a:hover,
-.navigation button:hover,
-.navigation a[aria-current] {
+.navigation a:not(.lx-touche):hover,
+.navigation button:not(.lx-touche):hover,
+.navigation a:not(.lx-touche)[aria-current] {
   text-decoration: underline !important;
   text-decoration-color: var(--lx-laiton-vif) !important;
 }
@@ -128,9 +133,6 @@ header {
   gap: 0.65rem;
   white-space: nowrap;
   font-size: var(--lx-corps-fort);
-}
-.navigation .marque[aria-current] {
-  text-decoration: none !important;
 }
 .navigation svg {
   width: 1.85rem;
@@ -216,7 +218,17 @@ input::placeholder {
   inset-inline-start: 50%;
   transform: translateX(-50%);
 }
-@container barre (max-width:59rem) {
+/* La tête d'un panneau reste en haut quand la liste défile : elle reprend le blanc du panneau. */
+.flottant .fenetre-tete {
+  inset-block-start: calc(-1 * var(--pas-3));
+  margin: calc(-1 * var(--pas-3)) calc(-1 * var(--pas-3)) var(--pas-2);
+  padding: var(--pas-2) var(--pas-3);
+}
+.flottant .fenetre-tete h2 {
+  font-size: var(--sous-titre);
+}
+/* Le champ et les raccourcis se partagent la rangée : sous 72rem, les raccourcis sont dans le menu. */
+@container barre (max-width:72rem) {
   .outils,
   .ample {
     display: none;
@@ -224,11 +236,14 @@ input::placeholder {
   .court {
     display: inline;
   }
+}
+@container barre (max-width:59rem) {
   .outil-menu {
     order: 1;
   }
   #rubriques {
     right: var(--gouttiere);
+    width: min(19rem, 94%);
   }
   .navigation {
     gap: var(--pas-3);
@@ -248,21 +263,31 @@ input::placeholder {
     width: 94%;
   }
 }
+/* La flèche, le champ et les raccourcis ne laissent plus de place au nom du site : il revient sur l'accueil. */
+@container barre (min-width:72.01rem) {
+  .navigation:has(.barre-retour:not([hidden])) .marque {
+    display: none;
+  }
+}
+/* La maison et la flèche passent d'abord : le nom du site s'en va, et l'accueil le donne. */
+@container barre (max-width:48rem) {
+  .navigation .marque {
+    display: none;
+  }
+}
 @container barre (max-width:40rem) {
-  .navigation .marque span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .marque {
-    min-width: var(--hauteur-touche);
-    justify-content: center;
-  }
   .navigation {
     gap: var(--pas-2);
     padding-inline: var(--pas-2) var(--pas-3);
+  }
+}
+/* Sur les plus petits téléphones, le mot du champ de recherche tient encore en entier. */
+@container barre (max-width:22rem) {
+  :is(#lx, body.luxe) .recherche input.lx-champ {
+    padding-inline: var(--pas-2);
+  }
+  .navigation .outil-menu button > span[aria-hidden] {
+    display: none;
   }
 }
 /* La question et les six entrées occupent l’espace visible. */
@@ -282,14 +307,14 @@ input::placeholder {
   font-size: var(--lx-corps-fort);
 }
 /* Le nom du site, seulement quand la barre le cache. La largeur utile vaut 94 % de la fenêtre à ce point,
-   donc 37,6rem ici répond aux 40rem de la barre. */
+   donc 45,2rem ici répond aux 48rem de la barre. */
 .introduction .nom-site {
   display: none;
   margin: 0 0 var(--pas-1);
   color: var(--lx-petrole);
   font: var(--lx-graisse) var(--lx-corps-petit) / 1.2 var(--police-titre);
 }
-@container ec-choix (max-width: 37.6rem) {
+@container ec-choix (max-width: 45.2rem) {
   .introduction .nom-site {
     display: block;
   }
@@ -410,7 +435,6 @@ input::placeholder {
 /* Index, glossaire et bibliographies. */
 .haut,
 .entete,
-.chemin,
 .ligne,
 .sommaire summary,
 .methode summary {
@@ -561,14 +585,9 @@ dialog h3 {
 }
 /* Fiches et instruments. */
 .chemin {
-  flex-wrap: wrap;
+  color: var(--encre-2);
   font-size: var(--petit);
-  padding-block: 0.5rem;
-}
-.chemin a {
-  display: flex;
-  align-items: center;
-  min-height: var(--hauteur-touche);
+  padding-block: 0.75rem 0.5rem;
 }
 .presentation {
   margin-bottom: var(--espace);
@@ -819,6 +838,14 @@ h3 + .liste {
   border-radius: var(--lx-rayon);
   border: var(--filet);
   box-shadow: var(--lx-ombre-carte);
+}
+dialog#definition .fenetre-tete {
+  inset-block-start: calc(-1 * var(--espace));
+  margin: calc(-1 * var(--espace)) calc(-1 * var(--espace)) var(--pas-3);
+  padding: var(--pas-3) var(--espace);
+}
+dialog#definition .fenetre-tete h2 {
+  font-size: var(--sous-titre);
 }
 dialog#definition {
   width: min(95vw, 42rem);
