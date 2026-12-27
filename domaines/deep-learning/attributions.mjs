@@ -80,7 +80,7 @@ export const ficheGradientsIntegres = {
     'Avec un seul point au milieu du segment, les attributions approchées valent 1,75 et 4. Leur somme vaut 5,75, soit un écart de 0,25 avec la différence de score.',
   ],
   limite:
-    'Choisissez des références qui ont un sens pour l’entrée, comparez éventuellement plusieurs références et vérifiez la précision numérique. Le chemin rectiligne peut traverser des entrées atypiques. Cette attribution décrit le modèle avec la référence choisie.',
+    'Choisissez des références qui ont un sens pour l’entrée, comparez éventuellement plusieurs références et vérifiez que le calcul numérique est assez fin. Le chemin rectiligne peut traverser des entrées atypiques. Cette attribution décrit le modèle avec la référence choisie.',
   fait: 'Sundararajan, Taly et Yan ont introduit la méthode en 2017, avec des axiomes de sensibilité et d’invariance d’implémentation, et des démonstrations en image, texte et chimie.',
   refs: ['dl-sundararajan'],
   liens: ['dl-optimisation', 'dl-gradcam', 'ml-shap'],

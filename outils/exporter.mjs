@@ -24,7 +24,9 @@ for (const nom of [
   'LICENSE',
   'REGISTRE.md',
   'assets',
-  'illustrations',
+  // Seules les petites images sont affichées. La notice des pièces les accompagne.
+  'illustrations/petites',
+  'illustrations/pieces.json',
   'vendor',
   'domaines/index.mjs',
   'domaines/notions.mjs',

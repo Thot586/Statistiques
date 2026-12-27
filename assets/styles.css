@@ -38,13 +38,11 @@ button,
 summary {
   cursor: pointer;
 }
-a,
-.lien {
+a {
   color: var(--lx-petrole);
   text-underline-offset: 0.18em;
 }
-a:hover,
-.lien:hover {
+a:hover {
   text-decoration-thickness: 0.14em;
 }
 h1 {
@@ -77,15 +75,6 @@ main h1:focus {
   inset-block-start: var(--pas-2);
   background: var(--lx-papier);
   padding: var(--pas-3);
-}
-.lien {
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: var(--petit);
-  min-height: var(--hauteur-touche);
-  text-decoration: underline;
-  padding: 0;
 }
 small,
 .note {
@@ -291,6 +280,19 @@ input::placeholder {
 .introduction p {
   margin-top: var(--pas-2);
   font-size: var(--lx-corps-fort);
+}
+/* Le nom du site, seulement quand la barre le cache. La largeur utile vaut 94 % de la fenêtre à ce point,
+   donc 37,6rem ici répond aux 40rem de la barre. */
+.introduction .nom-site {
+  display: none;
+  margin: 0 0 var(--pas-1);
+  color: var(--lx-petrole);
+  font: var(--lx-graisse) var(--lx-corps-petit) / 1.2 var(--police-titre);
+}
+@container ec-choix (max-width: 37.6rem) {
+  .introduction .nom-site {
+    display: block;
+  }
 }
 .ec-grille {
   --ec-colonne: 16rem;
@@ -597,6 +599,10 @@ dialog h3 {
 .entete h2 {
   font-size: var(--sous-titre);
 }
+/* La touche garde la hauteur de la ligne de titre : sa marge de relief ne grandit pas la carte. */
+:is(#lx, body.luxe) .entete .lx-touche--petite {
+  margin-block: 0;
+}
 .champs,
 .mesures {
   display: grid;
@@ -673,6 +679,27 @@ dialog h3 {
   font-variant-numeric: tabular-nums;
   margin-top: var(--pas-1);
 }
+.mesures > div {
+  min-width: 0;
+}
+/* Le résultat principal prend la largeur, son repère à côté ou dessous. */
+.mesures > .principale {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--pas-4);
+}
+.mesures > .principale dt {
+  flex-basis: 100%;
+}
+.mesures > .principale dd {
+  font-size: var(--titre);
+}
+.mesures > .principale dd.repere {
+  color: var(--encre-2);
+  font: 400 var(--lx-corps-petit) / 1.3 var(--police-texte);
+}
 #calcul p {
   margin-top: var(--pas-4);
 }
@@ -739,6 +766,14 @@ dialog h3 {
 .methode {
   padding-block: 0.85rem;
 }
+/* Un titre ne colle pas au filet de la première ligne. */
+.associe .liste,
+h3 + .liste {
+  margin-top: var(--pas-3);
+}
+.garde p:last-child {
+  margin-bottom: 0;
+}
 .explication {
   margin-block: var(--pas-4);
   padding-top: var(--pas-4);
@@ -799,11 +834,17 @@ dialog::backdrop {
   .champs {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* Au téléphone, les mesures restent sur 2 colonnes égales. */
+@container panneau (max-width:22rem) {
   .mesures {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.3rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   }
   .mesures > div {
     padding: 0.6rem;
+  }
+  .mesures > .longue {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 50rem) {
@@ -812,15 +853,16 @@ dialog::backdrop {
     gap: 1.5rem;
   }
   .sommaire summary {
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.1rem 0.5rem;
     font-size: var(--lx-corps-fort);
   }
   .sommaire summary small {
-    width: 100%;
+    grid-column: 2;
     max-width: none;
+    margin: 0;
     text-align: left;
-    padding-left: 2.3rem;
   }
   .haut {
     align-items: flex-start;
@@ -907,6 +949,13 @@ dialog::backdrop {
   }
   .champ.large {
     width: 100%;
+  }
+  .mesures > .principale {
+    display: block;
+    width: 100%;
+  }
+  .mesures > .principale dd {
+    font-size: 11pt;
   }
   h1 {
     font-size: 18pt !important;
@@ -1043,7 +1092,11 @@ dialog::backdrop {
 }
 .ec-image img,
 .haut img {
-  mask-image: radial-gradient(ellipse 64% 64%, black 67%, transparent 86%);
+  /* Le second masque fond aussi les bords gauche et droit, où l’ombre était coupée net. */
+  mask-image:
+    radial-gradient(ellipse 64% 64%, black 67%, transparent 86%),
+    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-composite: intersect;
 }
 .ec-image img {
   max-width: 100cqh;

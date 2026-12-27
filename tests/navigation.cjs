@@ -155,7 +155,7 @@ const base = process.env.SITE || 'http://127.0.0.1:8000/';
     assert.ok(await p.locator('#erreur').isVisible());
     await p.click('button[type=reset]');
     await pause();
-    assert.equal(await p.locator('dd').first().textContent(), '-0,5');
+    assert.equal(await p.locator('dd').first().textContent(), '−0,5');
     await p.evaluate(() => window.scrollTo(0, 600));
     await pause();
     assert.equal(await p.locator('header').evaluate((el) => el.getBoundingClientRect().top), 0);

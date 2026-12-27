@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { effets, welch, wilson, entree, fiches } from '../domaines/statistiques/analyse.mjs';
+import { effets, welch, wilson, entree, fiches, repereCohen } from '../domaines/statistiques/analyse.mjs';
 
 const proche = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) < tol, a + ' et ' + b);
 const exemple = { m1: 100, n1: 30, s1: 15, m2: 107.5, n2: 30, s2: 15 };
@@ -39,4 +39,27 @@ test('Chaque série d’Anscombe a une pente proche de 0,5', () => {
     proche(Number(r.resultats[1][1].replace(',', '.')), 0.5, 0.002);
     assert.ok(r.figure.includes('<circle'));
   }
+});
+test('Le repère de Cohen suit les seuils 0,2, 0,5 et 0,8 sur la valeur affichée', () => {
+  const attendu = (d, taille) =>
+    assert.equal(repereCohen(d), 'Effet ' + taille + ' selon les repères de Cohen', String(d));
+  for (const [d, taille] of [
+    [0, 'très petit'],
+    [0.199, 'très petit'],
+    [0.2, 'petit'],
+    [0.499, 'petit'],
+    [0.5, 'moyen'],
+    [0.799, 'moyen'],
+    [0.8, 'grand'],
+    [2.4, 'grand'],
+  ]) {
+    attendu(d, taille);
+    attendu(-d, taille);
+  }
+  // Un calcul flottant juste sous le seuil, affiché 0,5, reste moyen.
+  attendu(0.5 - 1e-12, 'moyen');
+  attendu((0.3 - 0.2) * 2, 'petit');
+  attendu(effets(exemple).d, 'moyen');
+  const carte = fiches.find((f) => f.id === 'taille-effet').atelier.calcul(exemple);
+  assert.equal(carte.repere, 'Effet moyen selon les repères de Cohen');
 });

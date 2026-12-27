@@ -231,7 +231,7 @@ export const fichesVision = [
     ],
     limite:
       'Indiquez le jeu de données, les catégories, la convention d’appariement et les seuils. En segmentation, le déséquilibre de surface et l’agrégation des classes changent aussi le sens d’un score moyen. La classification d’image entière ne requiert pas de boîte.',
-    fait: 'Le protocole officiel COCO moyenne notamment l’AP sur dix seuils d’IoU de 0,50 à 0,95, par pas de 0,05, ce qui combine plusieurs exigences de localisation.',
+    fait: 'Le protocole officiel COCO fait notamment la moyenne de l’AP sur dix seuils d’IoU de 0,50 à 0,95, par pas de 0,05, ce qui combine plusieurs exigences de localisation.',
     refs: ['dl-coco-eval', 'dl-coco'],
     liens: ['dl-convolution', 'ml-mesures', 'dl-gradcam'],
     atelier: {

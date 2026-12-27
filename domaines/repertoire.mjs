@@ -41,7 +41,7 @@ export const repertoire = [
     id: 'mathematiques',
     nom: 'Mathématiques',
     image: 'planche',
-    but: 'Comprendre une formule ou un calcul',
+    but: 'Comprendre un calcul',
     modules: ['index'],
     groupes: [
       [

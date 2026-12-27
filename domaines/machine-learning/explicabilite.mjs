@@ -161,7 +161,7 @@ export const fichesExplicabilite = [
       'waterfall',
     ],
     resume:
-      'SHAP répartit l’écart entre une prédiction et un score de référence. Une contribution de Shapley moyenne le changement du score quand on ajoute la variable à différents ensembles de variables déjà connues.',
+      'SHAP répartit l’écart entre une prédiction et un score de référence. Une contribution de Shapley est la moyenne pondérée des changements du score quand on ajoute la variable à différents ensembles de variables déjà connues.',
     formule: 'Avec deux variables, φₓ = [(v({X}) − v(∅)) + (v({X,Z}) − v({Z}))]/2. Score = v(∅) + φₓ + φ𝓏.',
     etapes: [
       'Pour f(x,z) = 2x + z + 2xz, des variables indépendantes valant ±1 de moyenne zéro et un cas (1, −1), le score de référence vaut 0.',
@@ -226,7 +226,7 @@ export const fichesExplicabilite = [
     situation: 'Voir comment une variable continue modifie en moyenne la sortie du modèle.',
     mots: ['PDP', 'partial dependence plot', 'ALE', 'accumulated local effects', 'ICE', 'effet global'],
     resume:
-      'La PDP moyenne les prédictions après avoir fixé une variable. L’ALE moyenne les différences locales près des valeurs observées, les cumule puis recentre la courbe. Comparez les deux quand les variables sont dépendantes.',
+      'La PDP fait la moyenne des prédictions après avoir fixé une variable. L’ALE fait la moyenne des différences locales près des valeurs observées, les cumule puis recentre la courbe. Comparez les deux quand les variables sont dépendantes.',
     formule:
       'PDP(x) = E_Z[f(x,Z)]. ALE(x) = ∫ E[∂f(t,Z)/∂t | X=t] dt puis centrage sur la distribution observée de X.',
     etapes: [

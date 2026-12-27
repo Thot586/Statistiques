@@ -1,4 +1,5 @@
 import { nombre } from './catalogue.mjs';
+import { typographier } from './typographie.mjs';
 
 export const esc = (v) =>
   String(v)
@@ -30,17 +31,23 @@ function controle(c) {
   return `<div class="champ ${c.type === 'number' ? '' : 'large'}"><label for="${id}">${esc(c.label)}</label>
     ${c.type === 'range' ? '<output for="' + id + '">' + local(c.valeur) + '</output>' : ''}${champ}<span class="papier"></span></div>`;
 }
+// Un mot ou un nombre de plus de 9 signes ne tient pas dans une demi-largeur au téléphone.
+const longue = (v) =>
+  String(v)
+    .replaceAll(' %', '\u00a0%')
+    .split(' ')
+    .some((mot) => mot.length > 9);
 export function atelier(f) {
   if (!f.atelier) return '';
   return `<section class="atelier" aria-label="Calcul interactif">
     <form class="lx-carte panneau" autocomplete="off" novalidate>
-      <div class="entete"><h2>À vous d’essayer</h2><button class="lien" type="reset">Réinitialiser</button></div>
+      <div class="entete"><h2>À vous d’essayer</h2><button class="lx-touche lx-touche--petite" type="reset">Réinitialiser</button></div>
       <div class="champs">${f.atelier.champs.map(controle).join('')}</div>
       <p class="lx-creux lx-creux--garde" hidden id="erreur" role="alert"></p>
       <p class="note">Les résultats changent à chaque saisie. Vos valeurs restent dans cet onglet.</p>
     </form>
     <section class="lx-carte lx-carte--grande panneau" aria-labelledby="calcul-titre">
-      <div class="entete"><h2 id="calcul-titre">Résultats</h2><button class="lien" id="imprimer">Imprimer</button></div>
+      <div class="entete"><h2 id="calcul-titre">Résultats</h2><button class="lx-touche lx-touche--petite" type="button" id="imprimer">Imprimer</button></div>
       <div id="calcul" role="status" aria-atomic="true"></div>
       <div class="figure"></div>
     </section>
@@ -79,13 +86,24 @@ export function installerAtelier(f) {
     try {
       if (erreurChamp) throw erreurChamp;
       const r = f.atelier.calcul(etat);
+      // Avec un repère, la première mesure est le résultat principal.
       calcul.innerHTML =
         '<dl class="mesures">' +
         r.resultats
-          .map(
-            ([label, valeur]) =>
-              '<div class="lx-creux"><dt>' + esc(label) + '</dt><dd>' + esc(valeur) + '</dd></div>',
-          )
+          .map(([label, valeur], i) => {
+            const repere = i === 0 ? r.repere : '';
+            return (
+              '<div class="lx-creux' +
+              (repere ? ' principale' : longue(valeur) ? ' longue' : '') +
+              '"><dt>' +
+              esc(label) +
+              '</dt><dd>' +
+              esc(valeur) +
+              '</dd>' +
+              (repere ? '<dd class="repere">' + esc(repere) + '</dd>' : '') +
+              '</div>'
+            );
+          })
           .join('') +
         '</dl><p>' +
         esc(r.lecture) +
@@ -107,6 +125,7 @@ export function installerAtelier(f) {
       erreur.textContent = err.message;
       erreur.hidden = false;
     }
+    typographier(form.closest('.atelier'));
   }
   form.addEventListener('input', maj);
   form.addEventListener('change', maj);

@@ -10,7 +10,8 @@ const lire = (nom) => fs.readFileSync(nom, 'utf8');
 const types = { '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const donnee = (nom) => 'data:' + types[extname(nom)] + ';base64,' + fs.readFileSync(nom).toString('base64');
 const medias = {};
-for (const dossier of ['films', 'illustrations']) {
+// Les grandes images restent dans le dépôt : la page n’affiche que les petites.
+for (const dossier of ['films', 'illustrations/petites']) {
   for (const nom of fs.readdirSync(dossier)) {
     if (types[extname(nom)]) medias[dossier + '/' + nom] = donnee(join(dossier, nom));
   }

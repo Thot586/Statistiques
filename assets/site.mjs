@@ -29,6 +29,7 @@ import {
   etiquettes,
   termeURL,
 } from './vues.mjs';
+import { typographier } from './typographie.mjs';
 
 const $ = (s) => document.querySelector(s);
 const contenu = $('#contenu'),
@@ -99,6 +100,7 @@ function requete() {
     ? tous.join('')
     : '<p>Aucun résultat. Essayez un mot plus court.</p>' +
       lien('index.html?guide', 'Choisir selon ma situation');
+  typographier(reponses);
   reponses.scrollTop = 0;
 }
 saisie.oninput = requete;
@@ -227,6 +229,7 @@ function afficher(retour = false, premiere = false) {
     });
   if (f) installerAtelier(f);
   filtre();
+  typographier(contenu);
   const titre = $('h1');
   titre.tabIndex = -1;
   document.title = titre.textContent + ' | ' + titreSite;
@@ -249,6 +252,7 @@ function ouvrir(t, origine) {
   origineMot = origine;
   dialogue.innerHTML = `<div class="entete"><h2 id="titre-definition">${esc(t.nom)}</h2><button class="lx-touche lx-touche--petite">Fermer</button></div>${definition(t)}`;
   dialogue.querySelector('button').onclick = () => dialogue.close();
+  typographier(dialogue);
   dialogue.showModal();
   dialogue.scrollTop = 0;
 }

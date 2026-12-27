@@ -17,11 +17,12 @@ const champ = (id, label, valeur, min = -1e9, max = 1e9, pas = 'any') => ({
   type: 'number',
 });
 const entier = (id, label, valeur, min = 0) => champ(id, label, valeur, min, 1e8, 1);
-const groupes = [1, 2].flatMap((i) => [
-  champ('m' + i, 'Moyenne ' + i, i === 1 ? 100 : 107.5),
-  entier('n' + i, 'Effectif ' + i, 30, 2),
-  champ('s' + i, 'Écart-type ' + i, 15, 1e-8),
-]);
+// Rangés par mesure puis par groupe : sur 2 colonnes, une colonne par groupe.
+const groupes = [
+  (i) => champ('m' + i, 'Moyenne du groupe\u00a0' + i, i === 1 ? 100 : 107.5),
+  (i) => entier('n' + i, 'Effectif du groupe\u00a0' + i, 30, 2),
+  (i) => champ('s' + i, 'Écart-type du groupe\u00a0' + i, 15, 1e-8),
+].flatMap((mesure) => [1, 2].map(mesure));
 const svg = (titre, corps, h = 182) =>
   '<svg viewBox="0 0 360 ' + h + '" role="img" aria-label="' + titre + '">' + corps + '</svg>';
 const ligne = (x1, y1, x2, y2, plus = '') =>
@@ -86,10 +87,44 @@ export function effets({ m1, m2, s1, s2, n1, n2 }) {
   return { d, g: d * (1 - 3 / (4 * df - 1)), sp, aire: Math.max(0, Math.min(1, aire)) };
 }
 
+// Repères de Cohen, lus sur la valeur affichée (3 décimales) pour que 0,5 reste « moyen ».
+export function repereCohen(d) {
+  const a = Number(Math.abs(d).toLocaleString('en-US', { maximumFractionDigits: 3, useGrouping: false }));
+  const taille = a < 0.2 ? 'très petit' : a < 0.5 ? 'petit' : a < 0.8 ? 'moyen' : 'grand';
+  return 'Effet ' + taille + ' selon les repères de Cohen';
+}
+
+// Graduations rondes : environ 5. Si les libellés ne tiennent pas côte à côte, on en garde 1 sur 2, sur 3, etc.
+function graduations(bas, haut) {
+  const brut = (haut - bas) / 5;
+  const puissance = 10 ** Math.floor(Math.log10(brut));
+  const pas = [1, 2, 2.5, 5, 10].map((k) => k * puissance).find((v) => v >= brut * 0.8);
+  const decimales = Math.min(20, Math.max(0, 1 - Math.floor(Math.log10(pas))));
+  const rondes = [];
+  // Nombre de tours fixe : aux très grandes valeurs, ajouter 1 à un entier peut ne rien changer.
+  const premiere = Math.ceil(bas / pas);
+  for (let i = 0; i <= 10; i++) {
+    const valeur = (premiere + i) * pas || 0;
+    if (valeur > haut) break;
+    const x = 20 + (320 * (valeur - bas)) / (haut - bas);
+    const libelle = valeur.toLocaleString('fr-FR', { maximumFractionDigits: decimales });
+    // 7,6 unités majorent la largeur d’un chiffre en corps 13.
+    const demi = (libelle.length * 7.6) / 2;
+    if (x - demi >= 0 && x + demi <= 360) rondes.push({ x, libelle, demi });
+  }
+  const separees = (g, i, liste) => !i || g.x - g.demi >= liste[i - 1].x + liste[i - 1].demi + 6;
+  for (let saut = 1; saut < rondes.length; saut++) {
+    const choix = rondes.filter((_, i) => i % saut === 0);
+    if (choix.every(separees)) return choix;
+  }
+  return rondes.slice(0, 1);
+}
+
 function densites({ m1, m2, s1, s2 }) {
   const bas = Math.min(m1 - 3.8 * s1, m2 - 3.8 * s2),
     haut = Math.max(m1 + 3.8 * s1, m2 + 3.8 * s2);
-  if ((haut - bas) / Math.min(s1, s2) > 300)
+  // Une plage trop petite devant les valeurs ne se trace pas non plus : les nombres se confondent.
+  if ((haut - bas) / Math.min(s1, s2) > 300 || haut - bas <= 1e-11 * Math.max(Math.abs(bas), Math.abs(haut)))
     return '<p>La courbe la plus fine serait illisible à cette échelle. Consultez les valeurs ci-dessus.</p>';
   const y = (x, m, s) => 147 - ((102 * Math.min(s1, s2)) / s) * Math.exp(-0.5 * ((x - m) / s) ** 2);
   const chemins = [0, 1, 2].map((j) =>
@@ -100,8 +135,18 @@ function densites({ m1, m2, s1, s2 }) {
       return 20 + i / 2 + ',' + [a, b, Math.max(a, b)][j].toFixed(2);
     }).join(' '),
   );
+  const couleur = (i) => (i ? 'var(--accent)' : 'var(--lx-petrole)');
+  // Moyennes en points ronds, décalés d’un groupe à l’autre : 2 moyennes égales restent visibles.
+  const moyennes = [m1, m2].map((m) => +(20 + (320 * (m - bas)) / (haut - bas)).toFixed(2));
+  const pointille = (x, i, teinte, largeur, plus = '') =>
+    '<line ' +
+    plus +
+    ('x1="' + x + '" x2="' + x + '" y1="44" y2="147" stroke="' + teinte + '" stroke-width="' + largeur + '"') +
+    ' stroke-linecap="round" stroke-dasharray="0.1 7"' +
+    (i ? ' stroke-dashoffset="3.55"' : '') +
+    '/>';
   return svg(
-    'Densités normales supposées. La zone commune représente le chevauchement.',
+    'Densités normales supposées. La zone commune représente le chevauchement. Les pointillés marquent les moyennes.',
     '<polygon points="20,147 ' +
       chemins[2] +
       ' 340,147" fill="var(--lx-laiton-vif)" opacity=".55"/>' +
@@ -112,17 +157,23 @@ function densites({ m1, m2, s1, s2 }) {
             '<polyline points="' +
             pts +
             '" fill="none" stroke="' +
-            (i ? 'var(--accent)' : 'var(--lx-petrole)') +
+            couleur(i) +
             '" stroke-width="2.4" ' +
             (i ? 'stroke-dasharray="5 3"' : '') +
             '/>',
         )
         .join('') +
+      // Chaque point a un liseré de la couleur du fond : il se détache de la zone commune.
+      // Les liserés passent d’abord, pour ne couvrir aucun point.
+      moyennes.map((x, i) => pointille(x, i, 'var(--lx-papier)', 4.6)).join('') +
+      moyennes.map((x, i) => pointille(x, i, couleur(i), 2.6, 'class="moyenne" ')).join('') +
       ligne(20, 147, 340, 147) +
-      texte(15, 169, fmt(bas, 2), 'start') +
-      texte(345, 169, fmt(haut, 2), 'end') +
-      texte(90, 20, 'Groupe 1 · trait plein') +
-      texte(267, 20, 'Groupe 2 · tirets'),
+      graduations(bas, haut)
+        .map((g) => ligne(+g.x.toFixed(2), 147, +g.x.toFixed(2), 152) + texte(+g.x.toFixed(2), 167, g.libelle))
+        .join('') +
+      texte(90, 16, 'Groupe 1 · trait plein') +
+      texte(267, 16, 'Groupe 2 · tirets') +
+      texte(180, 35, 'Pointillés · moyennes'),
   );
 }
 
@@ -344,6 +395,7 @@ export const fiches = [
       calcul: (v) => {
         const { sp, d, g, aire } = effets(v);
         return {
+          repere: repereCohen(d),
           resultats: [
             ['d de Cohen', fmt(d)],
             ['g de Hedges ≈', fmt(g)],

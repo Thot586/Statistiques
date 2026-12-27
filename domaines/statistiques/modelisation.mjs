@@ -69,7 +69,7 @@ export const fiches = [
       'régression multiple',
     ],
     resume:
-      'Le VIF mesure la perte de précision liée à la redondance linéaire entre prédicteurs. Déplacez le curseur vers 1 et observez l’erreur standard.',
+      'Le VIF mesure de combien la redondance linéaire entre prédicteurs augmente la variance du coefficient estimé. Déplacez le curseur vers 1 et observez l’erreur standard.',
     formule: 'VIFⱼ = 1/(1 − Rⱼ²)  ·  facteur sur l’erreur standard = √VIFⱼ',
     etapes: [
       'Vous modélisez un prix à partir de la surface et du nombre de pièces. Isolez la surface.',

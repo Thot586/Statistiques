@@ -10,6 +10,7 @@ import {
   normalise,
   domaineURL,
   ficheURL,
+  titreSite,
 } from './catalogue.mjs';
 import { atelier, esc } from './atelier.mjs';
 
@@ -18,7 +19,7 @@ export const lien = (url, texte, classe = '') =>
 export const nomDomaine = (id) => parDomaine.get(id)?.nom ?? '';
 
 const image = (id, classe = '') =>
-  `<img class="${classe}" src="${ressource('illustrations/' + id + '-detoure.webp')}" width="160" height="160" alt="">`;
+  `<img class="${classe}" src="${ressource('illustrations/petites/' + id + '-detoure.webp')}" width="160" height="160" alt="">`;
 const parNom = (a, b) => a.titre.localeCompare(b.titre, 'fr');
 const suivants = {
   'performance-diagnostique': 'prob-bayes ml-mesures vraisemblance-modeles',
@@ -119,9 +120,9 @@ function carte(url, titre, usage, id) {
     'lx-carte lx-carte--touche ec-carte',
   );
 }
-function premier(question, cartes, info, suite = 'Toutes les fiches') {
+function premier(question, cartes, info, suite = 'Toutes les fiches', avant = '') {
   return `<div class="ec-premier"><div class="ec-choix">
-    <div class="introduction"><h1>${question}</h1><p class="ec-facultatif">${info}</p></div>
+    <div class="introduction">${avant}<h1>${question}</h1><p class="ec-facultatif">${info}</p></div>
     <div class="ec-grille">${cartes}</div>
     <a class="suite ec-facultatif" href="#suite">${suite} <span aria-hidden="true">↓</span></a>
   </div></div>`;
@@ -156,6 +157,8 @@ export function accueil() {
         carte('index.html?guide', 'Trouver une méthode', 'Partir d’une question concrète', 'boite-a-outils'),
       'Choisissez un domaine pour essayer un calcul et suivre son explication.',
       'Accès direct aux fiches',
+      // Quand la barre du haut ne montre que l’icône, l’accueil donne le nom du site.
+      '<p class="nom-site">' + titreSite + '</p>',
     ) +
     `<section class="section" id="suite" tabindex="-1"><h2>Accès direct aux fiches</h2>${liste(rapides)}</section>
     <section class="section"><h2>Toutes les fiches par domaine</h2>
