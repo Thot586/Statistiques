@@ -42,10 +42,14 @@ test('Chaque série d’Anscombe a une pente proche de 0,5', () => {
 });
 test('Le repère de Cohen suit les seuils 0,2, 0,5 et 0,8 sur la valeur affichée', () => {
   const attendu = (d, taille) =>
-    assert.equal(repereCohen(d), 'Effet ' + taille + ' selon les repères de Cohen', String(d));
+    assert.equal(
+      repereCohen(d),
+      taille ? 'Effet ' + taille + ' selon les repères de Cohen' : 'Effet sous le repère « petit » de Cohen',
+      String(d),
+    );
   for (const [d, taille] of [
-    [0, 'très petit'],
-    [0.199, 'très petit'],
+    [0, ''],
+    [0.199, ''],
     [0.2, 'petit'],
     [0.499, 'petit'],
     [0.5, 'moyen'],

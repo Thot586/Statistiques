@@ -1,8 +1,12 @@
+import { sansZeroNegatif } from '../nombres.mjs';
+
 const nombre = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 3 });
 const pourcentage = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 });
 
-export const fmt = (valeur) => (Number.isFinite(valeur) ? nombre.format(valeur) : 'indéfinie');
-export const pct = (valeur) => (Number.isFinite(valeur) ? pourcentage.format(valeur) : 'indéfinie');
+export const fmt = (valeur) =>
+  Number.isFinite(valeur) ? sansZeroNegatif(nombre.format(valeur)) : 'indéfinie';
+export const pct = (valeur) =>
+  Number.isFinite(valeur) ? sansZeroNegatif(pourcentage.format(valeur)) : 'indéfinie';
 export const petrole = 'var(--lx-petrole)';
 export const laiton = 'var(--lx-laiton-fonce)';
 export const pale = 'var(--lx-creux)';

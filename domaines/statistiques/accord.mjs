@@ -45,7 +45,7 @@ export const kappaCohen = {
   resume:
     'L’accord brut compte les réponses identiques. Le kappa mesure le surplus d’accord au-dessus d’un repère calculé à partir des fréquences de « oui » et de « non » de chaque juge. McNemar examine si les désaccords vont autant dans un sens que dans l’autre.',
   formule:
-    'κ = (pₒ − pₑ)/(1 − pₑ) ; pₒ = (a + d)/n ; pₑ = p(A+) × p(B+) + p(A−) × p(B−) ; McNemar exact compare min(b, c) à une binomiale de taille b + c et de probabilité ½, en doublant la queue.',
+    'κ = (pₒ − pₑ)/(1 − pₑ) ; pₒ = (a + d)/n ; pₑ = p(A+) × p(B+) + p(A−) × p(B−) ; McNemar exact compare min(b, c) à une binomiale de taille b + c et de probabilité ½, en doublant la queue (1 au plus).',
   etapes: [
     'Sur 100 décisions fictives, les deux juges répondent oui dans a = 1 cas et non dans d = 91. A seul répond oui dans b = 4 cas, B seul dans c = 4. L’accord observé pₒ vaut 92/100.',
     'Chaque juge répond oui dans 5 % des cas. Sous le repère d’indépendance des réponses à marginales fixées, pₑ = 0,05² + 0,95² = 0,905. Le surplus d’accord vaut 1,5 point sur les 9,5 points encore possibles : κ ≈ 0,158.',
@@ -53,7 +53,7 @@ export const kappaCohen = {
   ],
   limite:
     'Les paires doivent porter sur les mêmes unités, indépendantes entre elles pour le test exact. Quand une catégorie domine, l’accord brut peut être grand avec un petit κ. Rapportez les marginales et l’accord spécifique à chaque catégorie. Si pₑ = 1, κ est indéfini. Le test exact conditionnel peut être conservateur. L’atelier donne des estimations ponctuelles.',
-  fait: 'Feinstein et Cicchetti ont montré en 1990 qu’un déséquilibre des marginales pouvait abaisser fortement le kappa pour un accord brut donné. Ils ont aussi distingué l’effet de l’asymétrie des marginales.',
+  fait: 'Feinstein et Cicchetti ont montré en 1990 qu’un déséquilibre des marginales pouvait abaisser fortement le kappa pour un accord brut donné. À déséquilibre égal, des marginales asymétriques donnent un kappa plus haut que des marginales symétriques.',
   refs: ['stat-feinstein-cicchetti', 'stat-cohen-1960', 'stat-fagerland-mcnemar'],
   liens: ['kappa-pondere', 'performance-diagnostique'],
   atelier: {

@@ -1,9 +1,11 @@
+import { sansZeroNegatif } from '../nombres.mjs';
+
 const encre = 'currentColor';
 const petrole = 'var(--lx-petrole)';
 const laiton = 'var(--lx-laiton-fonce)';
 const decimales = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 5 });
 const graduations = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 3 });
-export const nombre = (x) => decimales.format(x).replace('-', '−');
+export const nombre = (x) => sansZeroNegatif(decimales.format(x)).replace('-', '−');
 export function pourcent(p) {
   if (p > 0 && p < 0.00000005) return '< 0,00001 %';
   if (p < 1 && p > 0.99999995) return '> 99,99999 %';

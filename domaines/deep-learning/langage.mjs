@@ -164,7 +164,7 @@ export function langage({ temperature, top, tirage }) {
       ['Perplexité sur les trois cibles', fmt(Math.exp(entropie))],
     ],
     lecture:
-      'La température modifie l’écart entre les probabilités. Le filtre top-k s’applique au tirage, tandis que la perplexité utilise toute la distribution avant ce filtre.',
+      'La température modifie l’écart entre les probabilités, et donc la perplexité. Le filtre top-k ne change que le tirage. Ici, les mots attendus sont les plus probables : baisser la température baisse la perplexité, sans améliorer le modèle.',
     figure,
   };
 }

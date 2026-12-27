@@ -117,7 +117,7 @@ const sujets = [
   ],
   [
     'Loi de Poisson',
-    'Une loi discrète pour le nombre d’événements observés sur un intervalle.',
+    'Loi du nombre d’événements sur un intervalle, quand ils sont indépendants et surviennent à un taux constant.',
     'Un modèle de taux permet de tenir compte des durées différentes.',
     'prob-poisson modele-poisson',
   ],

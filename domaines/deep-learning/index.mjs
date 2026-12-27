@@ -63,7 +63,7 @@ export const sources = {
   'dl-selvaraju': {
     texte:
       'Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., & Batra, D. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. In Proceedings of the IEEE International Conference on Computer Vision (pp. 618–626). IEEE.',
-    url: 'https://openaccess.thecvf.com/content_ICCV_2017/html/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.html',
+    url: 'https://doi.org/10.1109/ICCV.2017.74',
   },
   'dl-adebayo': {
     texte:

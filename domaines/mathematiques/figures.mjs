@@ -1,9 +1,12 @@
+import { sansZeroNegatif } from '../nombres.mjs';
+
 export const petrole = 'var(--lx-petrole)';
 export const laiton = 'var(--lx-laiton-fonce)';
 export const encre = 'currentColor';
 const chiffres = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 5 });
 const graduations = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 3 });
-export const nombre = (x) => (Number.isFinite(x) ? chiffres.format(x).replace('-', '−') : '∞');
+export const nombre = (x) =>
+  Number.isFinite(x) ? sansZeroNegatif(chiffres.format(x)).replace('-', '−') : '∞';
 export const vecteur = (v) => `(${v.map(nombre).join(', ')})`;
 const pix = (v) => Number(v.toFixed(3));
 const W = 450,
@@ -31,7 +34,7 @@ function axes(xMin, xMax, yMin, yMax, equal) {
   const y = (n) => h + (yMax - n) * scaleY;
   const milieu = 'text-anchor="middle"';
   const repere = (i) => [0, 0.25, 0.5, 0.75, 1][i];
-  const format = (n) => graduations.format(n).replace('-', '−');
+  const format = (n) => sansZeroNegatif(graduations.format(n)).replace('-', '−');
   const traitGris = 'opacity="0.24"';
   let dessin = '';
   for (let i = 0; i <= 4; i++) {

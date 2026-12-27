@@ -49,7 +49,7 @@ export function reseau({ x1, x2, gain }) {
       ['Classe au seuil de 0,5', proba >= 0.5 ? '1' : '0'],
     ],
     lecture:
-      'Avec des entrées binaires, les deux neurones cachés activent la sortie quand les bits diffèrent. Augmentez le gain pour rendre la transition autour du seuil plus abrupte.',
+      'Avec des entrées binaires, un seul des deux neurones cachés s’active quand les bits diffèrent, et aucun quand ils sont égaux. Augmentez le gain pour rendre la transition autour du seuil plus abrupte.',
     figure,
   };
 }
@@ -80,7 +80,7 @@ export function optimisation({ x, w, cible, pas }) {
   });
   const interpretation =
     z <= 0
-      ? 'La ReLU est inactive. Avec la dérivée conventionnelle 0 au point de cassure, aucun pas ne se produit.'
+      ? 'La ReLU est inactive : sa dérivée vaut 0 et le poids ne change pas. En w = 0 exactement, ce 0 est une convention.'
       : `La perte ${perte(suivant) < perte(w) ? 'diminue' : perte(suivant) > perte(w) ? 'augmente' : 'reste identique'} après ce pas. Un taux d’apprentissage élevé peut dépasser le minimum.`;
   return {
     resultats: [
@@ -94,6 +94,9 @@ export function optimisation({ x, w, cible, pas }) {
     figure,
   };
 }
+
+// Une erreur petite mais non nulle ne s'affiche pas « 0 ».
+const petite = (v) => (v > 0 && v < 0.0005 ? '< 0,001' : fmt(v));
 
 export function generalisation({ lambda, eta, etapes }) {
   const appris = (t) => (3 / (1 + lambda)) * (1 - (1 - eta * (1 + lambda)) ** t);
@@ -124,9 +127,9 @@ export function generalisation({ lambda, eta, etapes }) {
     resultats: [
       ['Valeur du poids w', fmt(appris(etapes))],
       ['Erreur quadratique d’apprentissage', fmt(perteTrain(etapes))],
-      ['Erreur quadratique de validation', fmt(perteJuste(etapes))],
+      ['Erreur quadratique de validation', petite(perteJuste(etapes))],
       ['Meilleure étape sur cette validation', fmt(meilleur)],
-      ['Erreur à cette étape', fmt(perteJuste(meilleur))],
+      ['Erreur à cette étape', petite(perteJuste(meilleur))],
     ],
     lecture:
       'Le jeu d’apprentissage favorise 3 et le jeu de validation favorise 2. Comparez une pénalité L2 et un arrêt plus tôt, en cherchant le minimum de la courbe pleine.',

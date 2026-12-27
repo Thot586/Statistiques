@@ -82,7 +82,7 @@ export const alphaCronbach = {
         figure: figureBarres(
           'Comparaison des variances',
           [
-            ['Somme par item', varianceItems],
+            ['Variances des items', varianceItems],
             ['Score total', varianceTotale],
           ],
           maxVariance,

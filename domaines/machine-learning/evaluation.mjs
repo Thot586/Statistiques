@@ -286,8 +286,8 @@ export const fichesEvaluation = [
       'Dans chaque pli, ajustez prétraitements, imputation et sélection sur la partie d’apprentissage. En validation imbriquée, utilisez les plis internes pour régler le modèle et les plis externes pour évaluer la procédure.',
     ],
     limite:
-      'La stratification équilibre les classes mais ne règle ni la dépendance de groupe ni la fuite temporelle. Rejouez les disponibilités réelles des variables et des labels. Une fois choisi, le protocole et le seuil doivent être verrouillés avant le test final.',
-    fait: 'Dans les simulations de Varma et Simon sans différence entre classes, 38 % des jeux d’entraînement donnaient au SVM réglé par validation croisée une erreur estimée inférieure à 30 %. Le test indépendant revenait au niveau du hasard.',
+      'La stratification garde les proportions des classes dans chaque pli. Elle ne règle ni la dépendance de groupe ni la fuite temporelle. Rejouez les disponibilités réelles des variables et des labels. Une fois choisi, le protocole et le seuil doivent être verrouillés avant le test final.',
+    fait: 'Dans des simulations de Varma et Simon, les deux classes ne diffèrent en rien. Quand la même validation croisée règle un SVM puis l’évalue, plus d’un jeu sur cinq affiche moins de 30 % d’erreur. Sur des cas nouveaux, l’erreur revient au hasard, 50 %.',
     refs: ['ml-varma'],
     liens: ['ml-mesures', 'ml-calibration', 'ml-fraude', 'ml-biais-variance'],
     atelier: {

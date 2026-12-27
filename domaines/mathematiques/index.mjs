@@ -26,6 +26,10 @@ const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const O = [0, 0];
 const tirets = 'stroke-dasharray="5 4"';
 const str = (titre, url) => ({ texte: `Strang, G. (2010). ${titre}. MIT OpenCourseWare.`, url });
+const kleitman = (titre, url) => ({
+  texte: `Kleitman, D. (2005). ${titre}. In Calculus with applications (18.013A). MIT OpenCourseWare.`,
+  url,
+});
 const stax = (titre, page) => ({
   texte: `Strang, G., & Herman, E. J. (2016). ${titre}. In Calculus volume 1. OpenStax.`,
   url: `https://openstax.org/books/calculus-volume-1/pages/${page}`,
@@ -41,11 +45,11 @@ export const sources = {
       'Manning, C. D., Raghavan, P., & Schütze, H. (2008). The vector space model for scoring. In Introduction to information retrieval. Cambridge University Press.',
     url: 'https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf#page=146',
   },
-  'math-matrices': str(
+  'math-matrices': kleitman(
     'Matrices and transformations',
     'https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter32/section05.html',
   ),
-  'math-determinant': str(
+  'math-determinant': kleitman(
     'More on determinants',
     'https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter32/section04.html',
   ),
@@ -570,7 +574,7 @@ export const fiches = [
       'La courbe dépasse cette corde au milieu. Ce contre-exemple prouve que f n’est pas convexe sur [−1, 1].',
     ],
     limite:
-      'Une seule corde suffit pour invalider la convexité si la courbe la dépasse. Pour établir la convexité, il faut une preuve valable sur tout le domaine. Pour une fonction différentiable de plusieurs variables, une hessienne positive semi-définie partout sur un domaine ouvert convexe est un critère dans le cas deux fois différentiable.',
+      'Une seule corde suffit pour invalider la convexité si la courbe la dépasse. Pour établir la convexité, il faut une preuve valable sur tout le domaine. Sur un domaine ouvert et convexe, une fonction deux fois différentiable est convexe si et seulement si sa hessienne est partout semi-définie positive.',
     fait: 'Dans un problème d’optimisation convexe, tout minimum local sur l’ensemble admissible est aussi un minimum global. La convexité seule ne garantit pas l’unicité du minimiseur.',
     refs: ['math-optim'],
     liens: ['math-gradient', 'math-derivee'],
@@ -757,7 +761,7 @@ export const glossaire = {
     'Le carré d’un réel est convexe et la fonction cosinus ne l’est pas sur toute la droite.',
   ],
   Norme: [
-    'Fonction qui mesure la longueur d’un vecteur et satisfait l’inégalité triangulaire.',
+    'Longueur d’un vecteur. Elle est nulle pour le seul vecteur nul, suit les changements d’échelle et respecte l’inégalité triangulaire.',
     'La norme euclidienne est la racine de la somme des carrés.',
   ],
   Entropie: [
