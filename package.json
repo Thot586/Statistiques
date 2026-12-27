@@ -1,0 +1,21 @@
+{
+  "name": "maths-statistiques-et-ia",
+  "private": true,
+  "description": "Fiches interactives Fenohasina en français",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "navigation": "node tests/navigation.cjs",
+    "hors-ligne": "node outils/hors-ligne.cjs",
+    "exporter": "node outils/exporter.mjs",
+    "verifier-hors-ligne": "node tests/hors-ligne.cjs",
+    "films": "node outils/films.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1"
+  }
+}
