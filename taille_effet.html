@@ -10,16 +10,25 @@
     <link rel="stylesheet" href="vendor/socle/luxe.css">
     <link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="vendor/socle/barre.css">
+    <script type="module" src="vendor/socle/barre.js"></script>
 </head>
 <body class="luxe">
+    <a class="aller" href="#contenu">Aller au contenu</a>
+    <header class="lx-bande lx-bande--haut barre-fixe">
+        <nav class="barre" aria-label="Menu principal">
+            <a href="index.html">Outils statistiques</a>
+            <a href="taille_effet.html" aria-current="page">Taille d'effet</a>
+        </nav>
+    </header>
 
     <div class="page">
-        <header class="entete">
+        <div class="entete">
             <h1>Calculateur de Taille d'Effet</h1>
             <p>Calculez, visualisez et comprenez le <strong>d de Cohen</strong> et le <strong>g de Hedges</strong>.</p>
-        </header>
+        </div>
 
-        <main>
+        <main id="contenu">
             <div class="calculateur">
                 <!-- Saisie -->
                 <div class="lx-carte carte parametres">
@@ -402,10 +411,10 @@
                 const f1 = d => pdf(d, m1, s1);
                 const f2 = d => pdf(d, m2, s2);
 
-                element(zone, 'path', { class: 'aire-commune', d: aire(d => Math.min(f1(d), f2(d))) });
                 element(zone, 'path', { class: 'aire1', d: aire(f1) });
-                element(zone, 'path', { class: 'courbe1', d: trace(f1) });
                 element(zone, 'path', { class: 'aire2', d: aire(f2) });
+                element(zone, 'path', { class: 'aire-commune', d: aire(d => Math.min(f1(d), f2(d))) });
+                element(zone, 'path', { class: 'courbe1', d: trace(f1) });
                 element(zone, 'path', { class: 'courbe2', d: trace(f2) });
                 element(zone, 'line', { class: 'moyenne1', x1: x(m1), y1: y(0), x2: x(m1), y2: y(f1(m1)) });
                 element(zone, 'line', { class: 'moyenne2', x1: x(m2), y1: y(0), x2: x(m2), y2: y(f2(m2)) });
