@@ -17,7 +17,7 @@ export const parcours = {
   'prob-esperance': [
     'Un jeu peut faire gagner 4 ou perdre 2. Calculez le gain moyen et la dispersion au fil des répétitions.',
     'Le gain moyen doit-il correspondre à un gain possible lors d’une partie ?',
-    'L’espérance est une moyenne pondérée. Avec les valeurs de l’atelier, elle vaut −0,5, alors que chaque partie donne −2 ou 4.',
+    'L’espérance est une moyenne pondérée. Avec les valeurs initiales, elle vaut −0,5, alors que chaque partie donne −2 ou 4.',
   ],
   'prob-bernoulli': [
     'Un essai a deux issues. Codez l’issue d’intérêt par 1 et comparez la moyenne et la variance.',

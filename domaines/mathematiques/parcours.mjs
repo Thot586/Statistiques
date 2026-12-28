@@ -10,7 +10,7 @@ export const parcours = {
     'Son aire devient nulle. En dimension deux, la transformation envoie toute la figure sur une droite ou sur un point.',
   ],
   'math-valeurs-propres': [
-    'Une matrice étire certaines droites et en inverse d’autres. Identifiez les droites conservées et leur facteur d’échelle.',
+    'Une matrice peut étirer un vecteur ou inverser son sens. Identifiez les droites conservées et leur facteur d’échelle.',
     'La valeur propre −2 conserve-t-elle la droite du vecteur propre ?',
     'Oui. La transformation multiplie la longueur par deux et inverse le sens. Le résultat reste sur la même droite.',
   ],
