@@ -11,6 +11,8 @@
   --filet: 1px solid color-mix(in srgb, var(--lx-petrole) 26%, transparent);
   --largeur-lecture: 51rem;
   --lien-haut: var(--lx-encre-bande);
+  --barre-filet: 5px;
+  --espace-panneau: calc(var(--barre-filet) + var(--barre-ecart));
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -155,6 +157,9 @@ header {
   min-inline-size: var(--hauteur-touche);
 }
 .recherche {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
   flex: 1;
   min-width: 0;
   position: relative;
@@ -181,10 +186,10 @@ input::placeholder {
 }
 .flottant {
   position: absolute;
-  inset-block-start: calc(100% + var(--pas-3));
+  inset-block-start: calc(100% + var(--espace-panneau));
   width: min(34rem, 100%);
   z-index: 1;
-  max-height: 70svh;
+  max-height: min(70svh, calc(100dvh - var(--barre-place) - var(--espace-panneau) - var(--barre-ecart)));
   overflow: auto;
   color: var(--encre);
   padding: var(--pas-3);
@@ -211,12 +216,11 @@ input::placeholder {
 }
 #rubriques {
   width: min(19rem, 94%);
-  inset-block-start: calc(100% + var(--pas-1));
 }
 #reponses {
-  min-width: min(28rem, 90vw);
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  min-width: min(28rem, 60vw);
+  inset-block-start: calc(100% + var(--pas-2) + var(--espace-panneau));
+  inset-inline-end: 0;
 }
 /* La tête d'un panneau reste en haut quand la liste défile : elle reprend le blanc du panneau. */
 .flottant .fenetre-tete {
@@ -254,6 +258,8 @@ input::placeholder {
   }
   #reponses {
     width: 94%;
+    inset-block-start: calc(100% + var(--espace-panneau));
+    inset-inline: 3%;
   }
 }
 /* La flèche, le champ et les raccourcis ne laissent plus de place au nom du site : il revient sur l'accueil. */
@@ -281,6 +287,17 @@ input::placeholder {
   }
   .navigation .outil-menu button > span[aria-hidden] {
     display: none;
+  }
+}
+/* Le champ passe sous le menu quand le texte agrandi dépasse sa place dans la rangée. */
+@container barre (max-width:13rem) {
+  .navigation {
+    flex-wrap: wrap;
+    padding-inline: var(--pas-3);
+    row-gap: var(--pas-3);
+  }
+  .recherche {
+    flex: 1 0 100%;
   }
 }
 .plan-bibliographie a,
