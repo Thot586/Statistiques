@@ -3,7 +3,7 @@ import { domaines } from '../domaines/index.mjs';
 export { domaines };
 export const parDomaine = new Map(domaines.map((d) => [d.id, d]));
 export const fiches = domaines.flatMap((d) =>
-  d.modules.flatMap((m) => m.fiches.map((f) => ({ ...f, domaine: d.id }))),
+  d.modules.flatMap((m) => m.fiches.map((f) => ({ ...f, domaine: d.id, parcours: d.parcours[f.id] }))),
 );
 export const parId = new Map(fiches.map((f) => [f.id, f]));
 export const sources = Object.assign({}, ...domaines.flatMap((d) => d.modules.map((m) => m.sources)));

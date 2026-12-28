@@ -1163,3 +1163,30 @@ dialog::backdrop {
 .ec-image img {
   max-width: 100cqh;
 }
+
+.plan-fiche ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.plan-fiche a,
+.rappel-fiche summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+.rappel-fiche {
+  padding: var(--espace);
+}
+.rappel-fiche summary {
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media print {
+  .plan-fiche,
+  .rappel-fiche summary {
+    display: none;
+  }
+}
