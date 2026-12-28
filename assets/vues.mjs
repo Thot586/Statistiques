@@ -280,18 +280,28 @@ function film(id) {
 export function fiche(f) {
   num = 0;
   const d = parDomaine.get(f.domaine);
+  const [situation, question, correction] = f.parcours;
   const proches = [...new Set([...(f.liens || []), ...(suivants[f.id] || '').split(' ')])].filter(
     (id) => parId.has(id) && id !== f.id,
   );
   const termesFiche = lexique.filter((t) => t.ids.has(f.id)).slice(0, 7);
   return `<article>
     <p class="chemin">${d.nom}</p>
-    <div class="presentation"><h1>${esc(f.titre)}</h1><p>${annote(f.resume)}</p></div>
+    <div class="presentation"><h1>${esc(f.titre)}</h1><p>${annote(situation)}</p></div>
+    <nav id="plan-fiche" tabindex="-1" class="plan-fiche" aria-label="Dans cette fiche">
+      <ul>
+        <li><a href="#atelier-fiche" data-ancre-page>Calcul</a></li>
+        <li><a href="#methode-fiche" data-ancre-page>Méthode</a></li>
+        <li><a href="#rappel-fiche" data-ancre-page>Question</a></li>
+        <li><a href="#sources-fiche" data-ancre-page>Sources</a></li>
+      </ul>
+    </nav>
     ${atelier(f)}
     <div class="lecture">
-      <details class="methode lx-carte" ${f.atelier ? '' : 'open'}>
+      <details id="methode-fiche" tabindex="-1" class="methode lx-carte" ${f.atelier ? '' : 'open'}>
         <summary>Voir plus <span>Formule et exemple pas à pas</span></summary>
         <div class="explication">
+          <p>${annote(f.resume)}</p>
           <h2>La formule</h2><p class="formule lx-creux">${esc(f.formule)}</p>
           <h2>Exemple guidé</h2>
           <ol class="etapes">${f.etapes.map((e, i) => `<li><span class="lx-medaillon" aria-hidden="true">${i + 1}</span><p>${annote(e)}</p></li>`).join('')}</ol>
@@ -300,9 +310,14 @@ export function fiche(f) {
       <section class="garde lx-creux lx-creux--garde"><h2>À vérifier avant de conclure</h2><p>${annote(f.limite)}</p></section>
       ${film(f.id)}
       <section class="fait"><h2>Dans la pratique</h2><p>${annote(f.fait)} <a href="${esc(sources[f.refs[0]].url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></p></section>
+      <section id="rappel-fiche" tabindex="-1" class="rappel-fiche lx-carte">
+        <h2>${esc(question)}</h2>
+        <details><summary>Voir la réponse</summary><p>${annote(correction)}</p></details>
+      </section>
       ${termesFiche.length ? '<section class="mots"><h2>Les mots de la fiche</h2><p>' + termesFiche.map((t) => annote(t.nom)).join(' · ') + '</p></section>' : ''}
       ${proches.length ? '<section class="associe"><h2>À explorer aussi</h2>' + liste(proches) + '</section>' : ''}
-      <section><h2>Bibliographie de la fiche</h2>${references(f.refs)}</section>
+      <section id="sources-fiche" tabindex="-1"><h2>Bibliographie de la fiche</h2>${references(f.refs)}</section>
+      <a class="retour-plan" href="#plan-fiche" data-ancre-page>Revenir au plan de la fiche</a>
     </div>
   </article>`;
 }

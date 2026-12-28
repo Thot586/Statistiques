@@ -39,7 +39,7 @@ const longue = (v) =>
     .some((mot) => mot.length > 9);
 export function atelier(f) {
   if (!f.atelier) return '';
-  return `<section class="atelier" aria-label="Calcul interactif">
+  return `<section id="atelier-fiche" tabindex="-1" class="atelier" aria-label="Calcul interactif">
     <form class="lx-carte panneau" autocomplete="off" novalidate>
       <div class="entete"><h2>À vous d’essayer</h2><button class="lx-touche lx-touche--petite" type="reset">Réinitialiser</button></div>
       <div class="champs">${f.atelier.champs.map(controle).join('')}</div>

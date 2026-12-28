@@ -290,7 +290,10 @@ function afficher(retour = false, premiere = false) {
     // Dans le fichier autonome le fragment sert aussi d'adresse de fiche.
     const id = location.hash.slice(1);
     const ancre = document.getElementById(id);
-    if (ancre && contenu.contains(ancre)) ancre.scrollIntoView();
+    if (ancre && contenu.contains(ancre)) {
+      if (ancre.classList.contains('methode')) ancre.open = true;
+      ancre.scrollIntoView();
+    }
     else scrollTo(0, 0);
   }
 }
@@ -331,6 +334,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   if (a.hasAttribute('data-ancre-page') || a.hash === '#suite' || a.hash === '#contenu') {
     const cible = document.getElementById(a.hash.slice(1));
+    if (cible?.classList.contains('methode')) cible.open = true;
     cible?.focus({ preventScroll: true });
     cible?.scrollIntoView();
     return;
@@ -363,17 +367,16 @@ window.addEventListener('popstate', (e) => {
   afficher(true);
 });
 window.addEventListener('beforeprint', () => {
-  const methode = $('.methode');
-  if (methode && !methode.open) {
-    methode.open = true;
-    methode.dataset.impression = '';
+  for (const volet of contenu.querySelectorAll('.methode, .rappel-fiche details')) {
+    if (volet.open) continue;
+    volet.open = true;
+    volet.dataset.impression = '';
   }
 });
 window.addEventListener('afterprint', () => {
-  const methode = $('[data-impression]');
-  if (methode) {
-    methode.open = false;
-    delete methode.dataset.impression;
+  for (const volet of contenu.querySelectorAll('[data-impression]')) {
+    volet.open = false;
+    delete volet.dataset.impression;
   }
 });
 afficher(false, true);

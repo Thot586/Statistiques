@@ -148,3 +148,13 @@ test('Inflation de variance, lien logistique et exposition de Poisson', () => {
   assert.equal(valeurs('modele-poisson', { t: 4, taux: 2, rr: 1.5 })[1], '12 appels');
   assert.equal(valeurs('modele-poisson', { t: 8, taux: 2, rr: 1.5 })[1], '24 appels');
 });
+
+
+test('Chaque fiche propose une question à résoudre et une correction', () => {
+  for (const f of fiches) {
+    const [situation, question, correction] = f.parcours;
+    assert.ok(situation.length > 40, f.id);
+    assert.ok(question.endsWith('?'), f.id);
+    assert.ok(correction.length > 60, f.id);
+  }
+});
