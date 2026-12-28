@@ -103,7 +103,7 @@ header {
   min-height: 3.85rem;
   gap: var(--espace);
   margin: auto;
-  padding: var(--pas-2) var(--gouttiere);
+  padding: var(--pas-3) var(--gouttiere);
   font: var(--lx-graisse) var(--lx-corps) / 1.22 var(--police-titre);
 }
 .navigation button {
@@ -219,7 +219,7 @@ input::placeholder {
 }
 #reponses {
   min-width: min(28rem, 60vw);
-  inset-block-start: calc(100% + var(--pas-2) + var(--espace-panneau));
+  inset-block-start: calc(100% + var(--pas-3) + var(--espace-panneau));
   inset-inline-end: 0;
 }
 /* La tête d'un panneau reste en haut quand la liste défile : elle reprend le blanc du panneau. */
