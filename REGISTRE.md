@@ -4,14 +4,16 @@
 
 | Ressource | Provenance et version | Usage et conditions |
 | --- | --- | --- |
-| Socle visuel | [Thot586/fenohasina-socle](https://github.com/Thot586/fenohasina-socle/tree/344b701f57bf95d14b256711447965075c22b42a), version 0.10.0 | Copie existante vérifiée dans `vendor/socle/`. Jetons, base, registre luxe jour et nuit, barre, écran, mots et pictogrammes. Les pictogrammes du village sont réservés. |
+| Socle visuel | [Thot586/fenohasina-socle](https://github.com/Thot586/fenohasina-socle/tree/1bff98a0d9e4c8c87c5e56d714ae8916993411ea), version 0.14.1 | Copie existante vérifiée dans `vendor/socle/`. Jetons, base, registre luxe jour et nuit, barre, écran, mots et pictogrammes. Les pictogrammes du village sont réservés. |
 | Illustrations | [Thot586/fenohasina-pieces](https://github.com/Thot586/fenohasina-pieces/tree/462ebe71a9fede3cbc027a39ac662c715c6be468), sélection exportée par `prendre.py` | 14 WebP détourés dans `illustrations/`. Les descriptions, noms et empreintes d’origine figurent dans `pieces.json`. Les cartes ont déjà un libellé complet et les images y ont un texte de remplacement vide pour éviter une répétition. |
 | Petites images affichées | Réduction locale des 14 illustrations ci-dessus par `outils/petites-images.py` (Pillow, 480 × 480, transparence gardée) | `illustrations/petites/`. La page, la copie autonome et l’export chargent ces fichiers. Les originaux et `pieces.json` servent au contrôle d’empreinte. Mêmes conditions que les illustrations. |
 | Calcul des deux distributions | [Thot586/Statistiques](https://github.com/Thot586/Statistiques/blob/707a2114a6d5de207e9851921c6e004ebf300001/taille_effet.html) | Adaptation de l’outil du Dr FENOHASINA. Chevauchement des deux normales, saisie des groupes et conservation du lien d’origine. Licence du dépôt CC BY-NC-SA 4.0. |
 
 Les deux premières ressources appartiennent à l’écosystème Fenohasina. Leur usage ici est demandé par le propriétaire du projet. Les dépôts de création et les modèles 3D ne sont pas inclus. Aucune licence générale supplémentaire n’est présumée pour leurs ressources.
 
-### Polices non modifiées
+### Polices réduites aux graisses 400 à 700
+
+Le socle a retiré les graisses 100 à 399 et 701 à 900. Les caractères et les hauteurs de ligne ne changent pas.
 
 - **Jost Variable** par [The Jost Project Authors](https://github.com/indestructible-type/Jost), copyright 2020. Latin et latin étendu via `@fontsource-variable/jost` 5.3.0. [SIL Open Font License 1.1](vendor/socle/polices/LICENCE-jost.txt).
 - **Atkinson Hyperlegible Next Variable** par [The Atkinson Hyperlegible Next Project Authors](https://github.com/googlefonts/atkinson-hyperlegible-next), via `@fontsource-variable/atkinson-hyperlegible-next` 5.3.0. [SIL Open Font License 1.1](vendor/socle/polices/LICENCE-atkinson-hyperlegible-next.txt).
