@@ -284,7 +284,7 @@ export const fichesModeles = [
     situation: 'Classer un point à partir des cas les plus proches.',
     mots: ['k-NN', 'voisinage', 'distance euclidienne', 'Manhattan', 'classification', 'régression locale'],
     resume:
-      'Calculez les distances, gardez les k observations les plus proches et faites-les voter. Pour une cible numérique, calculez la moyenne de leurs valeurs.',
+      'Calculer les distances et retenir les k observations les plus proches. Pour une catégorie, ces voisins votent. Pour une valeur numérique, calculer leur moyenne.',
     formule: 'd₂(x,z) = √Σⱼ(xⱼ − zⱼ)². Vote(x) = classe majoritaire parmi les k plus proches.',
     etapes: [
       'Pour x = (3, 2) et k = 3, le voisin A situé en (4, 2) est à distance 1.',

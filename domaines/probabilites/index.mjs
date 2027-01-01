@@ -1091,7 +1091,7 @@ export const glossaire = {
   ],
   Espérance: [
     'Moyenne théorique d’une variable, lorsque cette moyenne existe.',
-    'Pour des valeurs discrètes, pondérez chaque valeur par sa probabilité puis faites la somme.',
+    'Pour des valeurs discrètes, multiplier chaque valeur par sa probabilité. Additionner les produits obtenus.',
   ],
   'Masse de probabilité': [
     'Probabilité attachée à une valeur précise d’une variable discrète.',
